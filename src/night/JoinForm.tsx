@@ -1,16 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { NameField } from '../account/NameField';
-import { joinNight, type JoinResult } from '../data/membership';
+import { joinNight } from '../data/membership';
 import { Problem } from '../ui/Problem';
 import { TextField } from '../ui/TextField';
 import { Refusal, useAction } from '../ui/useAction';
+import { REFUSALS } from './constants';
 import { readCode } from './invite';
-
-const REFUSALS: Record<Exclude<JoinResult, 'joined'>, string> = {
-  wrong_code: 'That code does not work. It may have ended, so ask for a new link.',
-  too_many_tries: 'Too many wrong codes. Try again in an hour.',
-  name_needed: 'Enter your name.',
-};
 
 interface Props {
   code: string | null;

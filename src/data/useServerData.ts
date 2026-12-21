@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-
-const REFRESH_EVERY = 30_000;
+import { REFRESH_EVERY } from './constants';
 
 export interface ServerData<Data> {
   /** Undefined until the first answer. */

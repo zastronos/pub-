@@ -1,26 +1,12 @@
-import type { Level, Note, Source } from '../data/notes';
-
-export const LEVELS: { level: Level; name: string }[] = [
-  { level: 0, name: 'Dead' },
-  { level: 1, name: 'Quiet' },
-  { level: 2, name: 'Busy' },
-  { level: 3, name: 'Rammed' },
-];
-
-export const SOURCES: { source: Source; label: string; meaning: string }[] = [
-  { source: 'there', label: 'I’m there', meaning: 'there at the time' },
-  { source: 'phoned', label: 'Phoned', meaning: 'phoned the pub' },
-  { source: 'heard', label: 'Heard', meaning: 'second-hand' },
-];
-
-const MINUTE = 60 * 1000;
+import type { Level, Note } from '../data/notes';
+import { FRESH_MINUTES, LEVELS, MINUTE } from './constants';
 
 const minutesOld = ({ notedAt }: Note, now: Date) =>
   Math.max(0, Math.floor((now.getTime() - notedAt.getTime()) / MINUTE));
 
-/** Within the last hour. An older note still shows, but faded. */
+/** Recent enough to go by. An older note still shows, but faded. */
 export function isFresh(note: Note, now = new Date()): boolean {
-  return minutesOld(note, now) < 60;
+  return minutesOld(note, now) < FRESH_MINUTES;
 }
 
 export function noteAge(note: Note, now = new Date()): string {

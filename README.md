@@ -57,7 +57,8 @@ To add, move or remove a pub, add a migration that changes the `pubs` table.
 
 - No file over 200 lines, style sheets and SQL included.
 - Every function under 50 lines. Test files are let off, because a `describe` block counts as one function.
-- Components are in PascalCase, and so are their files: `NightCard.tsx`. Everything else is in camelCase: `readCode` in `invite.ts`. Types are in PascalCase, and constants can be in UPPER_CASE.
+- Components are in PascalCase, and so are their files: `NightCard.tsx`. Everything else is in camelCase: `readCode` in `invite.ts`. Types are in PascalCase.
+- Fixed values, such as `LEVELS`, are in UPPER_CASE and live in the `constants.ts` of the folder that uses them.
 - Only `src/data` can use the database client.
 
 ## How changes get in

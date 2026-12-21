@@ -2,7 +2,8 @@ import './busyness.css';
 import type { Membership } from '../data/membership';
 import type { Note, Notes } from '../data/notes';
 import type { ServerData } from '../data/useServerData';
-import { isFresh, levelName, noteAge, SOURCES } from './busyness';
+import { isFresh, levelName, noteAge } from './busyness';
+import { SOURCES } from './constants';
 import { Glass } from './Glass';
 import { NoteForm } from './NoteForm';
 

@@ -4,9 +4,8 @@ import { Problem } from '../ui/Problem';
 import { Saved } from '../ui/Saved';
 import { Refusal } from '../ui/useAction';
 import { useUndoable } from '../ui/useUndoable';
-import { ESTIMATE, HIGHEST, LOWEST, money, readMoney } from './prices';
-
-const STEP = 10;
+import { ESTIMATE, HIGHEST, LOWEST, STEP } from './constants';
+import { money, readMoney } from './prices';
 
 interface Props {
   pubId: string;

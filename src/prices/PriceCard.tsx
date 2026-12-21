@@ -2,7 +2,8 @@ import './prices.css';
 import type { Price, Prices } from '../data/prices';
 import type { ServerData } from '../data/useServerData';
 import { PriceForm } from './PriceForm';
-import { ESTIMATE, money, priceAge } from './prices';
+import { ESTIMATE } from './constants';
+import { money, priceAge } from './prices';
 
 interface Props {
   pubId: string;

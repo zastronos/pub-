@@ -1,4 +1,4 @@
-const CODE = /^[a-hjkmnp-z2-9]{6}$/;
+import { CODE } from './constants';
 
 /** Finds the invite code in what someone typed or pasted: a code, or a whole invite link. */
 export function readCode(text: string): string | null {

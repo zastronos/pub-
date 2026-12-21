@@ -59,6 +59,22 @@ export default tseslint.config(
     },
   },
 
+  // Fixed values live together, in the constants.ts of the folder that uses them.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/**/constants.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            ':matches(Program, Program > ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator[id.name=/^[A-Z][A-Z0-9_]+$/]',
+          message: 'Put it in this folder’s constants.ts.',
+        },
+      ],
+    },
+  },
+
   // Structure. One folder talks to the database, so that everything else can be tested without it.
   {
     files: ['src/**/*.{ts,tsx}'],

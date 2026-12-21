@@ -2,7 +2,7 @@ import type { Notes } from '../data/notes';
 import type { Prices } from '../data/prices';
 import type { Pub } from '../data/pubs';
 import { isFresh } from '../busyness/busyness';
-import { ESTIMATE } from '../prices/prices';
+import { ESTIMATE } from '../prices/constants';
 
 export type Order = 'name' | 'cheapest' | 'busiest';
 

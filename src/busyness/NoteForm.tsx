@@ -3,7 +3,7 @@ import { addNote, undoNote, type Source } from '../data/notes';
 import { Problem } from '../ui/Problem';
 import { Saved } from '../ui/Saved';
 import { useUndoable } from '../ui/useUndoable';
-import { LEVELS, SOURCES } from './busyness';
+import { LEVELS, SOURCES } from './constants';
 import { Glass } from './Glass';
 
 interface Props {

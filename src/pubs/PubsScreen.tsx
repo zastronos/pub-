@@ -2,6 +2,7 @@ import './pubs.css';
 import { lazy, Suspense } from 'react';
 import type { Pub } from '../data/pubs';
 import type { PubFacts } from '../data/usePubFacts';
+import { FILTERS } from './constants';
 import { busiestFirst, cheapestFirst, type Arranged, type Order } from './order';
 import { PubRow } from './PubRow';
 import { links } from '../app/route';
@@ -36,11 +37,6 @@ export function MapScreen({ pubs, facts }: { pubs: Pub[]; facts: PubFacts }) {
     </>
   );
 }
-
-const FILTERS: { order: Order; label: string; badge: string }[] = [
-  { order: 'cheapest', label: 'Cheapest first', badge: 'Cheapest pint' },
-  { order: 'busiest', label: 'Busiest first', badge: 'Busiest right now' },
-];
 
 interface ListProps {
   pubs: Pub[];
