@@ -1,68 +1,93 @@
-import { AccountCard } from '../account/AccountCard';
+import type { Membership } from '../data/membership';
+import { NightScreen } from '../night/NightScreen';
+import { PubScreen } from '../pubs/PubScreen';
+import { PubsScreen } from '../pubs/PubsScreen';
+import { links, readRoute, type Route } from './route';
+import { Header } from '../ui/Header';
+import { Offline } from '../ui/Offline';
+import { useHash } from './useHash';
 import { useMembership } from '../data/useMembership';
-import { JoinForm } from '../night/JoinForm';
-import { NightCard } from '../night/NightCard';
-import { StartNightCard } from '../night/StartNightCard';
-import { useInviteCode } from '../night/useInviteCode';
+import { usePubs } from '../data/usePubs';
 import { Welcome } from '../welcome/Welcome';
 
 export function App() {
-  return (
-    <main className="screen">
-      <header>
-        <h1>Wishaw pubs</h1>
-        <p className="quiet">Pick a pub with your friends.</p>
-      </header>
-      <Content />
-    </main>
-  );
-}
-
-function Content() {
   const { membership, failed, refresh } = useMembership();
-  const [code, clearCode] = useInviteCode();
-
-  if (membership === undefined) {
-    return failed ? <Offline onRetry={refresh} /> : <p role="status">Loading…</p>;
-  }
+  const [hash, replaceHash] = useHash();
+  const route = readRoute(hash);
 
   const onJoined = async () => {
-    clearCode();
+    replaceHash(links.night);
     await refresh();
   };
-  if (membership === null) return <Welcome key={code} code={code} onJoined={onJoined} />;
 
-  const { me, night } = membership;
-  // Someone on a night can still open a friend's link to move to that one.
-  const invitedElsewhere = code !== null && code !== night?.code;
+  if (!membership) {
+    const code = route.screen === 'night' ? route.code : null;
+    return (
+      <main className="screen">
+        <Header title="Wishaw pubs">Pick a pub with your friends.</Header>
+        {membership === null ? <Welcome key={code} code={code} onJoined={onJoined} /> : null}
+        {membership === undefined && failed ? <Offline onRetry={refresh} /> : null}
+        {membership === undefined && !failed ? <p role="status">Loading…</p> : null}
+      </main>
+    );
+  }
   return (
     <>
-      {failed ? (
-        <p className="card" role="status">
-          No connection. This may be out of date.
-        </p>
-      ) : null}
-      {invitedElsewhere || !night ? (
-        <JoinForm key={code} code={code} needsName={false} onJoined={onJoined} />
-      ) : null}
-      {night ? (
-        <NightCard key={night.code} me={me} night={night} onChange={refresh} />
-      ) : (
-        <StartNightCard onChange={refresh} />
-      )}
-      <AccountCard me={me} onChange={refresh} />
+      <main className="screen">
+        {failed ? (
+          <p className="card" role="status">
+            No connection. This may be out of date.
+          </p>
+        ) : null}
+        <MemberScreen
+          route={route}
+          membership={membership}
+          onJoined={onJoined}
+          onChange={refresh}
+        />
+      </main>
+      <nav className="tabs" aria-label="Main">
+        <a href={links.pubs} aria-current={route.screen === 'night' ? undefined : 'page'}>
+          Pubs
+        </a>
+        <a href={links.night} aria-current={route.screen === 'night' ? 'page' : undefined}>
+          Tonight
+        </a>
+      </nav>
     </>
   );
 }
 
-function Offline({ onRetry }: { onRetry: () => Promise<void> }) {
-  return (
-    <section className="card" role="alert">
-      <h2>No connection</h2>
-      <p>Check your signal and try again.</p>
-      <button type="button" className="primary" onClick={onRetry}>
-        Try again
-      </button>
-    </section>
-  );
+interface MemberProps {
+  route: Route;
+  membership: Membership;
+  onJoined: () => Promise<void>;
+  onChange: () => Promise<void>;
+}
+
+function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
+  const { pubs, failed, retry } = usePubs();
+
+  if (route.screen === 'night') {
+    return (
+      <NightScreen
+        membership={membership}
+        code={route.code}
+        onJoined={onJoined}
+        onChange={onChange}
+      />
+    );
+  }
+  if (!pubs) {
+    return (
+      <>
+        <Header title="Pubs" />
+        {failed ? <Offline onRetry={retry} /> : <p role="status">Loading…</p>}
+      </>
+    );
+  }
+  if (route.screen === 'pub') {
+    return <PubScreen pub={pubs.find((pub) => pub.id === route.id)} />;
+  }
+  return <PubsScreen pubs={pubs} view={route.screen === 'map' ? 'map' : 'list'} />;
 }

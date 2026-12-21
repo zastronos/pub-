@@ -4,6 +4,7 @@ import { setInstalled } from '../test/installed';
 import { button, findHeading, onANight, openApp, server } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/pubs');
 
 describe('a new person', () => {
   it('is told how to install when opened in a browser tab', async () => {
