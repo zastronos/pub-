@@ -1,25 +1,40 @@
-import type { Prices } from '../data/prices';
+import '../busyness/busyness.css';
+import type { PubFacts } from '../data/usePubFacts';
+import type { Note } from '../data/notes';
 import type { Pub } from '../data/pubs';
 import { links } from '../app/route';
+import { isFresh, levelName, noteAge } from '../busyness/busyness';
+import { Glass } from '../busyness/Glass';
 import { PriceTag } from '../prices/PriceTag';
 
 interface Props {
   pub: Pub;
-  /** Undefined until they have loaded. */
-  prices: Prices | undefined;
-  /** Stands out, as the best price on the list. */
-  isCheapest?: boolean;
+  facts: PubFacts;
+  /** Makes the row stand out, and says why. */
+  badge?: string | undefined;
 }
 
-export function PubRow({ pub, prices, isCheapest = false }: Props) {
+export function PubRow({ pub, facts, badge }: Props) {
+  const prices = facts.prices.data;
+  const note = facts.notes.data?.get(pub.id);
   return (
-    <a className={isCheapest ? 'card pub-row cheapest' : 'card pub-row'} href={links.pub(pub.id)}>
+    <a className={badge ? 'card pub-row best' : 'card pub-row'} href={links.pub(pub.id)}>
+      <Glass level={note?.level} faded={!!note && !isFresh(note)} />
       <span className="pub-name">
-        {isCheapest ? <span className="best">Cheapest pint</span> : null}
+        {badge ? <span className="badge">{badge}</span> : null}
         <strong>{pub.name}</strong>
+        {note ? <NoteLine note={note} /> : null}
         <span className="quiet">{pub.area}</span>
       </span>
       {prices ? <PriceTag price={prices.get(pub.id)} /> : null}
     </a>
+  );
+}
+
+function NoteLine({ note }: { note: Note }) {
+  return (
+    <span className="quiet">
+      {levelName(note.level)}, {noteAge(note)}
+    </span>
   );
 }

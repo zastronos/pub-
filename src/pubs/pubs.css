@@ -15,7 +15,7 @@
 }
 
 .pub-row {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   text-decoration: none;
 }
@@ -25,28 +25,22 @@
   gap: 2px;
 }
 
-.cheapest {
+.best {
   background: var(--lager);
 }
 
-.best {
+.badge {
   font-size: 13px;
   font-weight: 700;
 }
 
-.cheapest .quiet {
+.best .quiet {
   color: inherit;
 }
 
-.filter {
-  align-self: start;
-  justify-self: start;
-  background: var(--card);
-}
-
-.filter[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--card);
+.filters {
+  display: flex;
+  gap: 8px;
 }
 
 .map {

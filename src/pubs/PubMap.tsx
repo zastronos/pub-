@@ -1,14 +1,14 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
-import type { Prices } from '../data/prices';
 import type { Pub } from '../data/pubs';
+import type { PubFacts } from '../data/usePubFacts';
 import type { Spot } from './places';
 import { PubRow } from './PubRow';
 import { useStreetMap } from './useStreetMap';
 
 interface Props {
   pubs: Pub[];
-  prices: Prices | undefined;
+  facts: PubFacts;
 }
 
 export default function PubMap(props: Props) {
@@ -21,7 +21,7 @@ export default function PubMap(props: Props) {
   return <DrawnMap {...props} />;
 }
 
-function DrawnMap({ pubs, prices }: Props) {
+function DrawnMap({ pubs, facts }: Props) {
   const [chosen, setChosen] = useState<Spot>();
   const { container, failed, showAll } = useStreetMap(pubs, setChosen);
 
@@ -38,7 +38,7 @@ function DrawnMap({ pubs, prices }: Props) {
       </button>
       <div className="chosen" role="status">
         {chosen ? (
-          chosen.pubs.map((pub) => <PubRow key={pub.id} pub={pub} prices={prices} />)
+          chosen.pubs.map((pub) => <PubRow key={pub.id} pub={pub} facts={facts} />)
         ) : (
           <p className="quiet">Tap a pin to see the pub.</p>
         )}

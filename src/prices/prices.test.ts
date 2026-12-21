@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cheapestFirst, money, priceAge, readMoney } from './prices';
-import { pub } from '../test/pubs';
+import { money, priceAge, readMoney } from './prices';
 
 describe('readMoney', () => {
   it.each([
@@ -37,16 +36,4 @@ describe('priceAge', () => {
   ])('of %s', (notedAt, age) => {
     expect(priceAge(notedAt, now)).toBe(age);
   });
-});
-
-it('puts the cheapest pubs first, with real prices before equal estimates', () => {
-  const pubs = ['a', 'b', 'c', 'd', 'e'].map((id) => pub({ id }));
-  const at = (pence: number) => ({ pence, notedAt: new Date() });
-  const prices = new Map([
-    ['b', at(450)],
-    ['c', at(380)],
-    ['d', at(450)],
-    ['e', at(420)],
-  ]);
-  expect(cheapestFirst(pubs, prices).map(({ id }) => id)).toEqual(['c', 'e', 'a', 'b', 'd']);
 });

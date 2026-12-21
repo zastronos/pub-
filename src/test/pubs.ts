@@ -1,4 +1,5 @@
 import type { Pub } from '../data/pubs';
+import type { PubFacts } from '../data/usePubFacts';
 
 /** A made-up pub. Give it only the details a test is about. */
 export function pub(details: Partial<Pub> & { id: string }): Pub {
@@ -13,3 +14,6 @@ export function pub(details: Partial<Pub> & { id: string }): Pub {
     ...details,
   };
 }
+
+const notLoaded = { data: undefined, failed: false, refresh: () => Promise.resolve() };
+export const noFacts: PubFacts = { prices: notLoaded, notes: notLoaded };

@@ -1,6 +1,3 @@
-import type { Prices } from '../data/prices';
-import type { Pub } from '../data/pubs';
-
 /** The same limits as the database. */
 export const LOWEST = 100;
 export const HIGHEST = 1500;
@@ -31,11 +28,4 @@ export function priceAge(notedAt: Date, now = new Date()): string {
   if (days === 1) return 'yesterday';
   if (days <= 30) return `${days} days ago`;
   return notedAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
-/** Puts pubs in order of price. Where they are equal, a real price goes before an estimate. */
-export function cheapestFirst(pubs: Pub[], prices: Prices): Pub[] {
-  // Half a penny is enough to settle a tie, because real prices are whole pennies.
-  const pence = (pub: Pub) => prices.get(pub.id)?.pence ?? ESTIMATE + 0.5;
-  return [...pubs].sort((a, b) => pence(a) - pence(b));
 }
