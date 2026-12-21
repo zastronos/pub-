@@ -9,6 +9,8 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: 'src/test/setup.ts',
+    // Unit tests never reach a database, but the client will not start without an address.
+    env: { VITE_SUPABASE_URL: 'http://unit-tests.invalid', VITE_SUPABASE_KEY: 'unit-tests' },
     restoreMocks: true,
     unstubGlobals: true,
     coverage: {

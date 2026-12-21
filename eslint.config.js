@@ -8,5 +8,6 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.strict,
   { files: ['src/**/*.{ts,tsx}'], ...reactHooks.configs.flat['recommended-latest'] },
+  { files: ['scripts/**'], languageOptions: { globals: globals.node } },
   { files: ['src/**/*.{ts,tsx}'], languageOptions: { globals: globals.browser } },
 );
