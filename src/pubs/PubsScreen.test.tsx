@@ -13,8 +13,8 @@ describe('the pubs', () => {
   it('are the first thing a member sees', async () => {
     await openApp(noNight);
     expect(screen.getAllByRole('listitem').map((row) => row.textContent)).toEqual([
-      'Bar 6Town centreNo price',
-      'King LudCraigneukNo price',
+      'Bar 6Town centreabout £4.20estimate',
+      'King LudCraigneukabout £4.20estimate',
     ]);
   });
 

@@ -39,13 +39,14 @@ describe('priceAge', () => {
   });
 });
 
-it('puts the cheapest pubs first and the ones without a price last', () => {
-  const pubs = ['a', 'b', 'c', 'd'].map((id) => pub({ id }));
+it('puts the cheapest pubs first, with real prices before equal estimates', () => {
+  const pubs = ['a', 'b', 'c', 'd', 'e'].map((id) => pub({ id }));
   const at = (pence: number) => ({ pence, notedAt: new Date() });
   const prices = new Map([
     ['b', at(450)],
     ['c', at(380)],
     ['d', at(450)],
+    ['e', at(420)],
   ]);
-  expect(cheapestFirst(pubs, prices).map(({ id }) => id)).toEqual(['c', 'b', 'd', 'a']);
+  expect(cheapestFirst(pubs, prices).map(({ id }) => id)).toEqual(['c', 'e', 'a', 'b', 'd']);
 });
