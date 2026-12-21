@@ -29,11 +29,31 @@ npx supabase db query "insert into nights (code, ends_at) values ('start2', now(
 
 The first time, run `npx playwright install chromium webkit` before `npm run e2e`. The database tests need the local database running.
 
-## How it fits together
+## Where things go
 
-- `src/membership.ts` is the only file that talks to the database.
-- `supabase/migrations` holds the tables and the rules on who can see what. Nobody can write to a table directly: every change goes through a function that checks it first.
-- `.env.production` points the released app at the live database. The key in it is meant to be public.
+| Folder                | What is in it                                                        |
+| --------------------- | -------------------------------------------------------------------- |
+| `src/app`             | The outer app: which screen to show, and the look they all share     |
+| `src/welcome`         | What someone sees before they have joined                            |
+| `src/night`           | Starting, joining and leaving a night, and invite links              |
+| `src/account`         | A person's own name and account                                      |
+| `src/data`            | Everything that talks to the database. Nothing else may              |
+| `src/ui`              | Small pieces that any screen can use, such as buttons and text boxes |
+| `src/test`            | Helpers for unit tests                                               |
+| `e2e`                 | End-to-end tests                                                     |
+| `supabase/migrations` | The tables, and the rules on who can see and change what             |
+| `supabase/tests`      | Tests of those rules                                                 |
+
+Each part of the app gets its own folder in `src`, with its unit tests beside the code.
+
+Nobody can write to a table directly: every change goes through a database function that checks it first. `.env.production` points the released app at the live database, and the key in it is meant to be public.
+
+## Rules the checks enforce
+
+- No file over 200 lines, style sheets and SQL included.
+- Every function under 50 lines. Test files are let off, because a `describe` block counts as one function.
+- Components are in PascalCase, and so are their files: `NightCard.tsx`. Everything else is in camelCase: `readCode` in `invite.ts`. Types are in PascalCase, and constants can be in UPPER_CASE.
+- Only `src/data` can use the database client.
 
 ## How changes get in
 

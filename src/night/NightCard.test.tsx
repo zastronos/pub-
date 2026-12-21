@@ -1,0 +1,97 @@
+import { screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  button,
+  findHeading,
+  noNight,
+  onANight,
+  onSomeoneElsesNight,
+  openApp,
+  server,
+} from '../test/openApp';
+
+vi.mock('../data/membership');
+
+describe('a member', () => {
+  it('sees the code, the ending and who is on the night', async () => {
+    await openApp(onANight);
+    expect(screen.getByText('START2')).toBeVisible();
+    expect(screen.getByText(/Ends Tuesday.*6:00\s?am/)).toBeVisible();
+    const people = screen.getAllByRole('listitem').map((person) => person.textContent);
+    expect(people).toEqual(['Bob', 'Ann (you)']);
+    expect(server.markUsed).toHaveBeenCalledOnce();
+  });
+
+  it('shares the invite link', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { share });
+    const user = await openApp(onANight);
+    await user.click(button('Invite friends'));
+    expect(share).toHaveBeenCalledWith(
+      expect.objectContaining({ url: expect.stringMatching(/#start2$/) }),
+    );
+    Reflect.deleteProperty(navigator, 'share');
+  });
+
+  it('copies the link when the browser cannot share', async () => {
+    const user = await openApp(onANight);
+    expect(screen.queryByRole('button', { name: 'Invite friends' })).not.toBeInTheDocument();
+    await user.click(button('Copy the link'));
+    expect(await navigator.clipboard.readText()).toMatch(/#start2$/);
+  });
+
+  it('is told when copying is blocked', async () => {
+    const user = await openApp(onANight);
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('blocked'));
+    await user.click(button('Copy the link'));
+    expect(screen.getByText(/Could not copy/)).toBeVisible();
+  });
+
+  it('starts a night', async () => {
+    const user = await openApp(noNight);
+    server.loadMembership.mockResolvedValue(onANight);
+    await user.click(button('Start a night'));
+    expect(await findHeading('Your night')).toBeVisible();
+  });
+
+  it('joins a night without giving a name again', async () => {
+    const user = await openApp(noNight);
+    expect(screen.getAllByLabelText('Your name')).toHaveLength(1);
+    await user.type(screen.getByLabelText('Invite code or link'), 'start2');
+    await user.click(button('Join'));
+    expect(server.joinNight).toHaveBeenCalledWith('start2', undefined);
+  });
+
+  it('can move to another night from a link, and the link is then used up', async () => {
+    const user = await openApp(onANight, '#beach2');
+    await user.click(button('Join'));
+    expect(server.joinNight).toHaveBeenCalledWith('beach2', undefined);
+    expect(location.hash).toBe('');
+    expect(screen.queryByRole('heading', { name: 'Join a night' })).not.toBeInTheDocument();
+  });
+
+  it('is offered a night whose link is opened while the app is open', async () => {
+    await openApp(onANight);
+    location.hash = '#beach2';
+    expect(await findHeading('Join a night')).toBeVisible();
+  });
+
+  it.each([
+    ['Make a new link', 'Replace it', 'startNight'],
+    ['Leave the night', 'Leave', 'leaveNight'],
+  ] as const)('is asked before: %s', async (label, confirm, change) => {
+    const user = await openApp(onANight);
+    await user.click(button(label));
+    await user.click(button('Cancel'));
+    expect(server[change]).not.toHaveBeenCalled();
+
+    await user.click(button(label));
+    await user.click(within(screen.getByRole('group', { name: label })).getByText(confirm));
+    expect(server[change]).toHaveBeenCalledOnce();
+  });
+
+  it('can only replace the link of a night they made', async () => {
+    await openApp(onSomeoneElsesNight);
+    expect(screen.queryByRole('button', { name: 'Make a new link' })).not.toBeInTheDocument();
+  });
+});

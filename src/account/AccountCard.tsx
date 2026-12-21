@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { deleteAccount, rename, type Person } from './membership';
-import { ConfirmButton } from './ui/ConfirmButton';
-import { Problem } from './ui/Problem';
-import { Refusal, useAction } from './ui/useAction';
+import { deleteAccount, rename, type Person } from '../data/membership';
+import { ConfirmButton } from '../ui/ConfirmButton';
+import { Problem } from '../ui/Problem';
+import { Refusal, useAction } from '../ui/useAction';
+import { NameField } from './NameField';
 
 interface Props {
   me: Person;
@@ -26,15 +27,7 @@ export function AccountCard({ me, onChange }: Props) {
     <section className="card" aria-labelledby="account-title">
       <h2 id="account-title">You</h2>
       <form onSubmit={save} noValidate>
-        <label>
-          Your name
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            autoComplete="given-name"
-            maxLength={30}
-          />
-        </label>
+        <NameField value={name} onChange={setName} />
         <Problem>{problem}</Problem>
         <button type="submit" className="secondary" disabled={busy || name.trim() === me.name}>
           Save

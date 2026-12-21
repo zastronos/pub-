@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { NameField } from '../account/NameField';
+import { joinNight, type JoinResult } from '../data/membership';
+import { Problem } from '../ui/Problem';
+import { TextField } from '../ui/TextField';
+import { Refusal, useAction } from '../ui/useAction';
 import { readCode } from './invite';
-import { joinNight, type JoinResult } from './membership';
-import { Problem } from './ui/Problem';
-import { Refusal, useAction } from './ui/useAction';
 
 const REFUSALS: Record<Exclude<JoinResult, 'joined'>, string> = {
   wrong_code: 'That code does not work. It may have ended, so ask for a new link.',
@@ -37,28 +39,16 @@ export function JoinForm({ code, needsName, onJoined }: Props) {
   return (
     <form className="card" onSubmit={submit} noValidate>
       <h2>Join a night</h2>
-      <label>
-        Invite code or link
-        <input
-          value={typedCode}
-          onChange={(event) => setTypedCode(event.target.value)}
-          autoCapitalize="characters"
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-        />
-      </label>
-      {needsName ? (
-        <label>
-          Your name
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            autoComplete="given-name"
-            maxLength={30}
-          />
-        </label>
-      ) : null}
+      <TextField
+        label="Invite code or link"
+        value={typedCode}
+        onChange={setTypedCode}
+        autoCapitalize="characters"
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+      />
+      {needsName ? <NameField value={name} onChange={setName} /> : null}
       <Problem>{problem}</Problem>
       <button type="submit" className="primary" disabled={busy}>
         {busy ? 'Joining…' : 'Join'}

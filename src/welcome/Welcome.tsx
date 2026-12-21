@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { InstallGuide } from './InstallGuide';
+import { JoinForm } from '../night/JoinForm';
+import { CopyButton } from '../ui/CopyButton';
 import { isInstalled } from './installed';
-import { JoinForm } from './JoinForm';
-import { CopyButton } from './ui/CopyButton';
+import { InstallGuide } from './InstallGuide';
 
 interface Props {
   code: string | null;
