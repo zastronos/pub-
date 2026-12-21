@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "publish-page": "npm run build && sh publish.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",

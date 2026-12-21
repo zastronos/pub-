@@ -140,5 +140,5 @@ $('delete').addEventListener('click', async () => {
   }
 });
 
-navigator.serviceWorker?.register('/sw.js');
+navigator.serviceWorker?.register('./sw.js');
 start().catch((e) => mark('signin', 'bad', 'Problem: ' + e.message));

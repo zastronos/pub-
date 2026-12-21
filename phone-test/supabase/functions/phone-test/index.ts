@@ -44,7 +44,7 @@ function allowedEndpoint(value: unknown) {
 // Push services want a contact address for the sender. The test site's own address will do.
 function contact(req: Request) {
   const origin = req.headers.get("Origin") ?? "";
-  return /^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin) ? origin : "https://example.com";
+  return /^https:\/\/[a-z0-9-]+\.github\.io$/.test(origin) ? origin : "https://example.com";
 }
 
 Deno.serve(async (req) => {

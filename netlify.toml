@@ -1,7 +1,0 @@
-[build]
-  base = "phone-test"
-  command = "npm run build"
-  publish = "public"
-
-[build.environment]
-  NODE_VERSION = "22"
