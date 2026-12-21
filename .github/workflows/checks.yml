@@ -68,7 +68,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      pages: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -46,11 +46,7 @@ for attempt in 1 2 3 4 5; do
   (set -e; change_site)
   result=$?
   set -e
-  if [[ $result == 0 ]]; then
-    # A push made by a workflow does not start a Pages build by itself.
-    gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-    exit 0
-  fi
+  if [[ $result == 0 ]]; then exit 0; fi
   echo "Try $attempt did not work"
   sleep $((attempt * 3))
 done
