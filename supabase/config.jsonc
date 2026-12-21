@@ -1,0 +1,18 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Settings for the local copy of the database. Anything not listed uses the default:
+  // https://supabase.com/docs/guides/local-development/cli/config
+  "project_id": "wishaw-pubs",
+  "db": { "major_version": 17 },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "storage": { "enabled": false },
+  "analytics": { "enabled": false },
+  "auth": {
+    // Friends sign in with a name only. The live project needs the same setting switched on.
+    "enable_anonymous_sign_ins": true,
+    // End-to-end tests make a new account for every person they play.
+    "rate_limit": { "anonymous_users": 1000 },
+  },
+}

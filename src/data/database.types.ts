@@ -1,0 +1,31 @@
+/** The parts of the database the app can reach. Keep in step with supabase/migrations. */
+export interface Database {
+  public: {
+    Tables: {
+      people: ReadOnly<{ id: string; name: string }>;
+      nights: ReadOnly<{ id: string; code: string; maker_id: string | null; ends_at: string }>;
+      night_members: ReadOnly<{ person_id: string; night_id: string; joined_at: string }>;
+    };
+    Views: Record<never, never>;
+    Functions: {
+      join_night: {
+        Args: { code: string; name?: string };
+        Returns: 'joined' | 'wrong_code' | 'too_many_tries' | 'name_needed';
+      };
+      start_night: NoArgs<string>;
+      leave_night: NoArgs<undefined>;
+      rename_me: { Args: { name: string }; Returns: undefined };
+      mark_used: NoArgs<undefined>;
+      delete_account: NoArgs<undefined>;
+    };
+  };
+}
+
+// Type aliases, because the client only accepts shapes that are assignable to Record<string, unknown>.
+type ReadOnly<Row extends Record<string, unknown>> = {
+  Row: Row;
+  Insert: never;
+  Update: never;
+  Relationships: [];
+};
+type NoArgs<Returns> = { Args: Record<never, never>; Returns: Returns };

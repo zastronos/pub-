@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { setInstalled } from '../test/installed';
 import { isInstalled } from './installed';
-import { setInstalled } from './test/installed';
 
 afterEach(() => Reflect.deleteProperty(navigator, 'standalone'));
 

@@ -17,6 +17,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
     url: address,
-    reuseExistingServer: !process.env.CI,
+    // A server left running could be a build that points at the live database.
+    reuseExistingServer: false,
   },
 });

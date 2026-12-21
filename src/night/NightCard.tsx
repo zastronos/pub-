@@ -1,0 +1,44 @@
+import { leaveNight, startNight, type Night, type Person } from '../data/membership';
+import { ConfirmButton } from '../ui/ConfirmButton';
+import { Problem } from '../ui/Problem';
+import { useAction } from '../ui/useAction';
+import { InviteDetails } from './InviteDetails';
+import { PeopleList } from './PeopleList';
+
+interface Props {
+  me: Person;
+  night: Night;
+  onChange: () => Promise<void>;
+}
+
+export function NightCard({ me, night, onChange }: Props) {
+  const { busy, problem, run } = useAction();
+  const change = (action: () => Promise<void>) => run(() => action().then(onChange));
+
+  return (
+    <section className="card" aria-labelledby="night-title">
+      <h2 id="night-title">Your night</h2>
+      <InviteDetails night={night} />
+      <h3>Who is on it</h3>
+      <PeopleList people={night.people} me={me} />
+
+      <Problem>{problem}</Problem>
+      {night.isMine ? (
+        <ConfirmButton
+          label="Make a new link"
+          warning="This link stops working, and everyone on the night has to join again."
+          confirmLabel="Replace it"
+          busy={busy}
+          onConfirm={() => change(startNight)}
+        />
+      ) : null}
+      <ConfirmButton
+        label="Leave the night"
+        warning="You will need the code to come back."
+        confirmLabel="Leave"
+        busy={busy}
+        onConfirm={() => change(leaveNight)}
+      />
+    </section>
+  );
+}

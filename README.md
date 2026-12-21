@@ -4,21 +4,56 @@ A web app that helps friends pick a pub in Wishaw. It is made for iPhone and is 
 
 ## Run it
 
-You need Node 22 or later.
+You need Node 22 or later, and Docker for the local copy of the database.
 
 ```sh
 npm install
 npm run dev
 ```
 
+`npm run dev` starts the local database and points the app at it, so nothing you do while building touches the live one. The first start takes a few minutes. `npx supabase stop` shuts it down.
+
+Everything needs an invite code, including your own first visit. Make one like this:
+
+```sh
+npx supabase db query "insert into nights (code, ends_at) values ('start2', now() + interval '1 day')"
+```
+
 ## Check it
 
-| Command         | What it does                                                 |
-| --------------- | ------------------------------------------------------------ |
-| `npm run check` | Formatting, linting, unit tests with coverage, and the build |
-| `npm run e2e`   | End-to-end tests in Safari's engine and Chrome               |
+| Command           | What it does                                                            |
+| ----------------- | ----------------------------------------------------------------------- |
+| `npm run check`   | Formatting, linting, unit tests with coverage, and the build            |
+| `npm run test:db` | The database rules: who can see and change what                         |
+| `npm run e2e`     | End-to-end tests in Safari's engine and Chrome, with the local database |
 
-The first time, run `npx playwright install chromium webkit` before `npm run e2e`.
+The first time, run `npx playwright install chromium webkit` before `npm run e2e`. The database tests need the local database running.
+
+## Where things go
+
+| Folder                | What is in it                                                        |
+| --------------------- | -------------------------------------------------------------------- |
+| `src/app`             | The outer app: which screen to show, and the look they all share     |
+| `src/welcome`         | What someone sees before they have joined                            |
+| `src/night`           | Starting, joining and leaving a night, and invite links              |
+| `src/account`         | A person's own name and account                                      |
+| `src/data`            | Everything that talks to the database. Nothing else may              |
+| `src/ui`              | Small pieces that any screen can use, such as buttons and text boxes |
+| `src/test`            | Helpers for unit tests                                               |
+| `e2e`                 | End-to-end tests                                                     |
+| `supabase/migrations` | The tables, and the rules on who can see and change what             |
+| `supabase/tests`      | Tests of those rules                                                 |
+
+Each part of the app gets its own folder in `src`, with its unit tests beside the code.
+
+Nobody can write to a table directly: every change goes through a database function that checks it first. `.env.production` points the released app at the live database, and the key in it is meant to be public.
+
+## Rules the checks enforce
+
+- No file over 200 lines, style sheets and SQL included.
+- Every function under 50 lines. Test files are let off, because a `describe` block counts as one function.
+- Components are in PascalCase, and so are their files: `NightCard.tsx`. Everything else is in camelCase: `readCode` in `invite.ts`. Types are in PascalCase, and constants can be in UPPER_CASE.
+- Only `src/data` can use the database client.
 
 ## How changes get in
 
