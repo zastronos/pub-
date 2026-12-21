@@ -1,0 +1,4 @@
+node_modules/
+.netlify/
+phone-test/public/main.js
+phone-test/public/maplibre-gl*
