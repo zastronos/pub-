@@ -80,6 +80,10 @@ ol {
   color: var(--quiet);
 }
 
+.small {
+  font-size: 13px;
+}
+
 .card {
   display: grid;
   gap: 12px;

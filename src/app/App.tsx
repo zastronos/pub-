@@ -79,6 +79,8 @@ function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
       <NightScreen
         membership={membership}
         code={route.code}
+        pubs={pubs ?? []}
+        checkIns={facts.checkIns.data ?? []}
         onJoined={onJoined}
         onChange={onChange}
       />

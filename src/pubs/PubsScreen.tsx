@@ -89,8 +89,9 @@ function arrange(pubs: Pub[], { prices, notes }: PubFacts, order: Order): Arrang
   return { pubs, best: [] };
 }
 
-function hint({ prices, notes }: PubFacts, order: Order): string {
-  if ((!prices.data && prices.failed) || (!notes.data && notes.failed))
+function hint(facts: PubFacts, order: Order): string {
+  const { prices, notes, checkIns } = facts;
+  if ([prices, notes, checkIns].some(({ data, failed }) => !data && failed))
     return 'Some details could not load. Trying again…';
   if (order === 'cheapest' && prices.data?.size === 0)
     return 'These are all estimates. Open a pub to add a real price.';

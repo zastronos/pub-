@@ -5,6 +5,7 @@ import type { Pub } from '../data/pubs';
 import { links } from '../app/route';
 import { isFresh, levelName, noteAge } from '../busyness/busyness';
 import { Glass } from '../busyness/Glass';
+import { whoIsHere } from '../checkIns/whoIsHere';
 import { PriceTag } from '../prices/PriceTag';
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
 export function PubRow({ pub, facts, badge }: Props) {
   const prices = facts.prices.data;
   const note = facts.notes.data?.get(pub.id);
+  const here = whoIsHere(pub.id, facts.checkIns.data ?? []);
   return (
     <a className={badge ? 'card pub-row best' : 'card pub-row'} href={links.pub(pub.id)}>
       <Glass level={note?.level} faded={!!note && !isFresh(note)} />
@@ -25,6 +27,7 @@ export function PubRow({ pub, facts, badge }: Props) {
         <strong>{pub.name}</strong>
         {note ? <NoteLine note={note} /> : null}
         <span className="quiet">{pub.area}</span>
+        {here ? <span className="here">{here}</span> : null}
       </span>
       {prices ? <PriceTag price={prices.get(pub.id)} /> : null}
     </a>

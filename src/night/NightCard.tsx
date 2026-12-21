@@ -1,4 +1,6 @@
 import { leaveNight, startNight, type Night, type Person } from '../data/membership';
+import type { CheckIn } from '../data/checkIns';
+import type { Pub } from '../data/pubs';
 import { ConfirmButton } from '../ui/ConfirmButton';
 import { Problem } from '../ui/Problem';
 import { useAction } from '../ui/useAction';
@@ -8,10 +10,12 @@ import { PeopleList } from './PeopleList';
 interface Props {
   me: Person;
   night: Night;
+  pubs: Pub[];
+  checkIns: CheckIn[];
   onChange: () => Promise<void>;
 }
 
-export function NightCard({ me, night, onChange }: Props) {
+export function NightCard({ me, night, pubs, checkIns, onChange }: Props) {
   const { busy, problem, run } = useAction();
   const change = (action: () => Promise<void>) => run(() => action().then(onChange));
 
@@ -20,7 +24,7 @@ export function NightCard({ me, night, onChange }: Props) {
       <h2 id="night-title">Your night</h2>
       <InviteDetails night={night} />
       <h3>Who is on it</h3>
-      <PeopleList people={night.people} me={me} />
+      <PeopleList people={night.people} me={me} pubs={pubs} checkIns={checkIns} />
 
       <Problem>{problem}</Problem>
       {night.isMine ? (

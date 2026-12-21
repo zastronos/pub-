@@ -29,6 +29,10 @@
   background: var(--lager);
 }
 
+.here {
+  font-weight: 600;
+}
+
 .badge {
   font-size: 13px;
   font-weight: 700;

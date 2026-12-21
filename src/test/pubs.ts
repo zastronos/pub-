@@ -16,4 +16,8 @@ export function pub(details: Partial<Pub> & { id: string }): Pub {
 }
 
 const notLoaded = { data: undefined, failed: false, refresh: () => Promise.resolve() };
-export const noFacts: PubFacts = { prices: notLoaded, notes: notLoaded };
+export const noFacts: PubFacts = {
+  prices: notLoaded,
+  notes: notLoaded,
+  checkIns: notLoaded,
+};
