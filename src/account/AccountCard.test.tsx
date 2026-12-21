@@ -4,6 +4,7 @@ import { links } from '../app/route';
 import { button, noNight, openApp, server } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/prices');
 vi.mock('../data/pubs');
 
 describe('a member', () => {

@@ -1,21 +1,27 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
+import type { Prices } from '../data/prices';
 import type { Pub } from '../data/pubs';
 import type { Spot } from './places';
 import { PubRow } from './PubRow';
 import { useStreetMap } from './useStreetMap';
 
-export default function PubMap({ pubs }: { pubs: Pub[] }) {
+interface Props {
+  pubs: Pub[];
+  prices: Prices | undefined;
+}
+
+export default function PubMap(props: Props) {
   // Lockdown Mode on an iPhone turns off what the map needs to draw.
   const [canDraw] = useState(() => !!document.createElement('canvas').getContext('webgl2'));
 
   if (!canDraw) {
     return <p className="card">This phone cannot show the map. Use the list instead.</p>;
   }
-  return <DrawnMap pubs={pubs} />;
+  return <DrawnMap {...props} />;
 }
 
-function DrawnMap({ pubs }: { pubs: Pub[] }) {
+function DrawnMap({ pubs, prices }: Props) {
   const [chosen, setChosen] = useState<Spot>();
   const { container, failed, showAll } = useStreetMap(pubs, setChosen);
 
@@ -32,7 +38,7 @@ function DrawnMap({ pubs }: { pubs: Pub[] }) {
       </button>
       <div className="chosen" role="status">
         {chosen ? (
-          chosen.pubs.map((pub) => <PubRow key={pub.id} pub={pub} />)
+          chosen.pubs.map((pub) => <PubRow key={pub.id} pub={pub} prices={prices} />)
         ) : (
           <p className="quiet">Tap a pin to see the pub.</p>
         )}

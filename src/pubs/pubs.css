@@ -15,8 +15,38 @@
 }
 
 .pub-row {
-  gap: 2px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   text-decoration: none;
+}
+
+.pub-name {
+  display: grid;
+  gap: 2px;
+}
+
+.cheapest {
+  background: var(--lager);
+}
+
+.best {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cheapest .quiet {
+  color: inherit;
+}
+
+.filter {
+  align-self: start;
+  justify-self: start;
+  background: var(--card);
+}
+
+.filter[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--card);
 }
 
 .map {

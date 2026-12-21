@@ -17,7 +17,12 @@ export interface Database {
         position_is_exact: boolean;
       }>;
     };
-    Views: Record<never, never>;
+    Views: {
+      latest_prices: {
+        Row: { pub_id: string; pence: number; noted_at: string };
+        Relationships: [];
+      };
+    };
     Functions: {
       join_night: {
         Args: { code: string; name?: string };
@@ -28,6 +33,8 @@ export interface Database {
       rename_me: { Args: { name: string }; Returns: undefined };
       mark_used: NoArgs<undefined>;
       delete_account: NoArgs<undefined>;
+      add_price: { Args: { pub_id: string; pence: number }; Returns: string };
+      undo_price: { Args: { price_id: string }; Returns: boolean };
     };
   };
 }

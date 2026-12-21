@@ -1,0 +1,38 @@
+.price-tag {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.price-tag strong {
+  font-size: 20px;
+}
+
+.big-price {
+  display: block;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.price-input {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.price-input input {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saved:not(:has(button)) {
+  /* The same as an empty message in ui.css. */
+  position: absolute;
+}
