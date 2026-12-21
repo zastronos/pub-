@@ -2,12 +2,10 @@ import { LngLatBounds, Map as StreetMap, Marker, setWorkerUrl } from 'maplibre-g
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef, useState } from 'react';
 import type { Pub } from '../data/pubs';
+import { MAP_FIT, MAP_STYLE } from './constants';
 import { mainArea, spots, type Spot } from './places';
 
 setWorkerUrl(workerUrl);
-
-const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
-const FIT = { padding: 40 };
 
 function around(pubs: Pub[]): LngLatBounds {
   const bounds = new LngLatBounds();
@@ -38,10 +36,10 @@ export function useStreetMap(pubs: Pub[], onChoose: (spot: Spot) => void) {
     if (!container.current) return;
     const map = new StreetMap({
       container: container.current,
-      style: STYLE,
+      style: MAP_STYLE,
       // Showing all of them at first would pile the town centre's pins on top of each other.
       bounds: around(mainArea(pubs)),
-      fitBoundsOptions: FIT,
+      fitBoundsOptions: MAP_FIT,
       attributionControl: { compact: true },
       // Turning a map by accident is easy with two fingers, and hard to undo.
       dragRotate: false,
@@ -56,6 +54,6 @@ export function useStreetMap(pubs: Pub[], onChoose: (spot: Spot) => void) {
     return () => map.remove();
   }, [pubs, onChoose]);
 
-  const showAll = () => street.current?.fitBounds(around(pubs), FIT);
+  const showAll = () => street.current?.fitBounds(around(pubs), MAP_FIT);
   return { container, failed, showAll };
 }

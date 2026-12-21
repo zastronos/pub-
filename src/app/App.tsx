@@ -2,13 +2,14 @@ import { useState } from 'react';
 import type { Membership } from '../data/membership';
 import { NightScreen } from '../night/NightScreen';
 import { PubScreen } from '../pubs/PubScreen';
+import type { Order } from '../pubs/order';
 import { ListScreen, MapScreen } from '../pubs/PubsScreen';
 import { links, readRoute, type Route } from './route';
 import { Header } from '../ui/Header';
 import { Offline } from '../ui/Offline';
 import { useHash } from './useHash';
 import { useMembership } from '../data/useMembership';
-import { usePrices } from '../data/usePrices';
+import { usePubFacts } from '../data/usePubFacts';
 import { usePubs } from '../data/usePubs';
 import { Welcome } from '../welcome/Welcome';
 
@@ -69,9 +70,9 @@ interface MemberProps {
 
 function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
   const { pubs, failed, retry } = usePubs();
-  const prices = usePrices();
-  // Kept here so that it is still on after a look at one of the pubs.
-  const [cheapest, setCheapest] = useState(false);
+  const facts = usePubFacts();
+  // Kept here so that it stays the same after a look at one of the pubs.
+  const [order, setOrder] = useState<Order>('name');
 
   if (route.screen === 'night') {
     return (
@@ -92,8 +93,14 @@ function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
     );
   }
   if (route.screen === 'pub') {
-    return <PubScreen pub={pubs.find((pub) => pub.id === route.id)} prices={prices} />;
+    return (
+      <PubScreen
+        pub={pubs.find((pub) => pub.id === route.id)}
+        facts={facts}
+        membership={membership}
+      />
+    );
   }
-  if (route.screen === 'map') return <MapScreen pubs={pubs} prices={prices.data} />;
-  return <ListScreen pubs={pubs} prices={prices} cheapest={cheapest} onCheapest={setCheapest} />;
+  if (route.screen === 'map') return <MapScreen pubs={pubs} facts={facts} />;
+  return <ListScreen pubs={pubs} facts={facts} order={order} onOrder={setOrder} />;
 }

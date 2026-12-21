@@ -5,6 +5,7 @@ import { addPrice, loadPrices, undoPrice, type Prices } from '../data/prices';
 import { button, noNight, openApp } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
 
@@ -142,7 +143,7 @@ describe('prices in the list', () => {
   it('do not hide the pubs when they fail to load', async () => {
     vi.mocked(loadPrices).mockRejectedValue(new Error('offline'));
     const user = await openApp(noNight);
-    expect(screen.getByText('Prices could not load. Trying again…')).toBeVisible();
+    expect(screen.getByText('Some details could not load. Trying again…')).toBeVisible();
     expect(screen.queryByText('estimate')).not.toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: /Bar 6/ }));
     expect(await screen.findByText('The price could not load. Trying again…')).toBeVisible();

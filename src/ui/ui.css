@@ -105,6 +105,22 @@ button.on-ground {
   position: absolute;
 }
 
+.saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saved:not(:has(button)) {
+  /* The same as an empty message above. */
+  position: absolute;
+}
+
+.choice[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--card);
+}
+
 a.button {
   display: grid;
   place-items: center;

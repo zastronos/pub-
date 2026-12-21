@@ -1,6 +1,7 @@
 import './prices.css';
 import type { Price } from '../data/prices';
-import { ESTIMATE, money, priceAge } from './prices';
+import { ESTIMATE } from './constants';
+import { money, priceAge } from './prices';
 
 /** The price at the end of a row in the pub list. */
 export function PriceTag({ price }: { price: Price | undefined }) {

@@ -1,0 +1,50 @@
+.glass {
+  flex: none;
+  width: 27px;
+  height: 36px;
+}
+
+.latest-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.latest-note .glass {
+  width: 42px;
+  height: 56px;
+}
+
+.latest-note strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.levels,
+.sources {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.levels button {
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  align-content: center;
+  min-height: 96px;
+  padding: 0;
+  border-radius: 18px;
+  font-size: 15px;
+}
+
+.sources button {
+  padding: 0;
+  font-size: 15px;
+}
+
+.small {
+  font-size: 13px;
+}

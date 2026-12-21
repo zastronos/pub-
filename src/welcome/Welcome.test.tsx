@@ -4,6 +4,7 @@ import { setInstalled } from '../test/installed';
 import { button, findHeading, onANight, openApp, server } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
 

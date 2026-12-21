@@ -1,15 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { addPrice, undoPrice } from '../data/prices';
 import { Problem } from '../ui/Problem';
-import { Refusal, useAction } from '../ui/useAction';
-import { ESTIMATE, HIGHEST, LOWEST, money, readMoney } from './prices';
-
-const STEP = 10;
-
-interface SavedPrice {
-  id: string;
-  pence: number;
-}
+import { Saved } from '../ui/Saved';
+import { Refusal } from '../ui/useAction';
+import { useUndoable } from '../ui/useUndoable';
+import { ESTIMATE, HIGHEST, LOWEST, STEP } from './constants';
+import { money, readMoney } from './prices';
 
 interface Props {
   pubId: string;
@@ -21,8 +17,13 @@ interface Props {
 export function PriceForm({ pubId, latest = ESTIMATE, onChange }: Props) {
   // Undefined until someone changes it, so that it follows the latest price.
   const [draft, setDraft] = useState<string>();
-  const [saved, setSaved] = useState<SavedPrice>();
-  const { busy, problem, run } = useAction();
+  const { what, busy, problem, save, undo } = useUndoable({
+    takeBack: undoPrice,
+    onChange: async () => {
+      await onChange();
+      setDraft(undefined);
+    },
+  });
   const text = draft ?? money(latest);
 
   function step(by: number) {
@@ -30,25 +31,14 @@ export function PriceForm({ pubId, latest = ESTIMATE, onChange }: Props) {
     setDraft(money(Math.min(HIGHEST, Math.max(LOWEST, next))));
   }
 
-  async function save() {
-    const pence = readMoney(text);
-    if (pence === null)
-      throw new Refusal(`Type a price from ${money(LOWEST)} to ${money(HIGHEST)}.`);
-    setSaved({ id: await addPrice(pubId, pence), pence });
-    await onChange();
-    setDraft(undefined);
-  }
-
-  async function undo({ id }: SavedPrice) {
-    const undone = await undoPrice(id);
-    setSaved(undefined);
-    if (!undone) throw new Refusal('It is too late to undo that. Save the right price instead.');
-    await onChange();
-  }
-
   function onSubmit(event: FormEvent) {
     event.preventDefault();
-    void run(save);
+    save(async () => {
+      const pence = readMoney(text);
+      if (pence === null)
+        throw new Refusal(`Type a price from ${money(LOWEST)} to ${money(HIGHEST)}.`);
+      return { id: await addPrice(pubId, pence), what: money(pence) };
+    });
   }
 
   return (
@@ -60,7 +50,7 @@ export function PriceForm({ pubId, latest = ESTIMATE, onChange }: Props) {
         </button>
       </form>
       <Problem>{problem}</Problem>
-      <Saved price={saved} busy={busy} onUndo={(price) => void run(() => undo(price))} />
+      <Saved what={what} busy={busy} onUndo={undo} />
     </>
   );
 }
@@ -88,25 +78,6 @@ function PriceInput({ text, onType, onStep }: InputProps) {
       <button type="button" className="secondary" onClick={() => onStep(STEP)}>
         +{STEP}p
       </button>
-    </div>
-  );
-}
-
-interface SavedProps {
-  price: SavedPrice | undefined;
-  busy: boolean;
-  onUndo: (price: SavedPrice) => void;
-}
-
-function Saved({ price, busy, onUndo }: SavedProps) {
-  return (
-    <div className="saved">
-      <p role="status">{price ? `Saved ${money(price.pence)}.` : ''}</p>
-      {price ? (
-        <button type="button" className="plain" disabled={busy} onClick={() => onUndo(price)}>
-          Undo
-        </button>
-      ) : null}
     </div>
   );
 }

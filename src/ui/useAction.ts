@@ -1,6 +1,5 @@
 import { useState } from 'react';
-
-const OFFLINE = 'That did not work. Check your connection and try again.';
+import { OFFLINE } from './constants';
 
 /** Thrown by an action to show its own message, for problems that are not about the connection. */
 export class Refusal extends Error {}

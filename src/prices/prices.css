@@ -25,14 +25,3 @@
   font-weight: 700;
   text-align: center;
 }
-
-.saved {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.saved:not(:has(button)) {
-  /* The same as an empty message in ui.css. */
-  position: absolute;
-}

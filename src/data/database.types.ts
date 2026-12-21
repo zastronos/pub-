@@ -22,6 +22,16 @@ export interface Database {
         Row: { pub_id: string; pence: number; noted_at: string };
         Relationships: [];
       };
+      latest_notes: {
+        Row: {
+          pub_id: string;
+          level: 0 | 1 | 2 | 3;
+          source: 'there' | 'phoned' | 'heard';
+          noted_at: string;
+          author_id: string | null;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
       join_night: {
@@ -34,6 +44,8 @@ export interface Database {
       mark_used: NoArgs<undefined>;
       delete_account: NoArgs<undefined>;
       add_price: { Args: { pub_id: string; pence: number }; Returns: string };
+      add_note: { Args: { pub_id: string; level: number; source: string }; Returns: string };
+      undo_note: { Args: { note_id: string }; Returns: boolean };
       undo_price: { Args: { price_id: string }; Returns: boolean };
     };
   };
