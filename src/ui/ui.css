@@ -102,7 +102,7 @@ button.on-ground {
 .problem:empty,
 [role='status']:empty {
   /* Takes no room, but stays on the page so that a screen reader hears it change. */
-  margin-top: -12px;
+  position: absolute;
 }
 
 a.button {

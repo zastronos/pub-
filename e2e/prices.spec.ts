@@ -1,0 +1,51 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import { expect, test } from './friends';
+
+// Prices belong to the pubs, not to a night, so every test sees the same ones. These tests share
+// one pub each and never count on it starting without a price.
+const pubPage = (id: string) => `./#/pub/${id}`;
+
+async function savePrice(page: Page, price: string) {
+  await page.getByRole('textbox', { name: 'Price of a pint' }).fill(price);
+  await page.getByRole('button', { name: 'Save price' }).click();
+  await expect(page.getByText(`Saved £${price}.`)).toBeVisible();
+}
+
+test('a price one friend adds is there for the others, and can be undone', async ({ friend }, {
+  project,
+}) => {
+  // One pub for each browser, because they run side by side.
+  const id = project.name === 'chromium' ? 'bar-6' : 'king-lud';
+  const ann = await friend('Ann');
+  await ann.goto(pubPage(id));
+  await savePrice(ann, '4.35');
+  await savePrice(ann, '5.25');
+
+  const bob = await friend('Bob');
+  await bob.goto(pubPage(id));
+  await expect(bob.getByText('£5.25')).toBeVisible();
+  await expect(bob.getByText('Last added: today')).toBeVisible();
+
+  await ann.getByRole('button', { name: 'Undo' }).click();
+  await expect(ann.locator('.big-price')).toHaveText('£4.35');
+  await bob.reload();
+  await expect(bob.locator('.big-price')).toHaveText('£4.35');
+});
+
+test('the cheapest pub comes first when asked', async ({ friend }) => {
+  const ann = await friend('Ann');
+  await ann.goto(pubPage('melody'));
+  await savePrice(ann, '1.00');
+  await ann.getByRole('link', { name: 'All pubs' }).click();
+
+  const first = ann.getByRole('main').getByRole('listitem').first();
+  await expect(first).not.toContainText('Melody');
+  await ann.getByRole('button', { name: 'Cheapest first' }).click();
+  await expect(first).toContainText('Cheapest pint');
+  await expect(first).toContainText('The Melody Bar');
+  await expect(first).toContainText('£1.00');
+
+  const { violations } = await new AxeBuilder({ page: ann }).analyze();
+  expect(violations).toEqual([]);
+});

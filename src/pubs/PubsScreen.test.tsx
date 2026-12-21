@@ -5,6 +5,7 @@ import { loadPubs } from '../data/pubs';
 import { button, findHeading, noNight, onANight, openApp } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/prices');
 vi.mock('../data/pubs');
 vi.mock('./PubMap', () => ({ default: () => <p>The map</p> }));
 
@@ -12,8 +13,8 @@ describe('the pubs', () => {
   it('are the first thing a member sees', async () => {
     await openApp(noNight);
     expect(screen.getAllByRole('listitem').map((row) => row.textContent)).toEqual([
-      'Bar 6Town centre',
-      'King LudCraigneuk',
+      'Bar 6Town centreNo price',
+      'King LudCraigneukNo price',
     ]);
   });
 

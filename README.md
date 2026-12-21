@@ -37,6 +37,7 @@ The first time, run `npx playwright install chromium webkit` before `npm run e2e
 | `src/welcome`         | What someone sees before they have joined                            |
 | `src/night`           | Starting, joining and leaving a night, and invite links              |
 | `src/pubs`            | The pub list, the map and each pub's page                            |
+| `src/prices`          | What a pint costs in each pub, and adding a price                    |
 | `src/account`         | A person's own name and account                                      |
 | `src/data`            | Everything that talks to the database. Nothing else may              |
 | `src/ui`              | Small pieces that any screen can use, such as buttons and text boxes |

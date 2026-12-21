@@ -5,10 +5,11 @@ import { beforeEach, vi } from 'vitest';
 import { App } from '../app/App';
 import * as membership from '../data/membership';
 import type { Membership } from '../data/membership';
+import { loadPrices } from '../data/prices';
 import { loadPubs } from '../data/pubs';
 import { pub } from './pubs';
 
-/** The database calls. A test file that uses this has to `vi.mock` it and `data/pubs`. */
+/** The database calls. A test file that uses this has to `vi.mock` it, `data/prices` and `data/pubs`. */
 export const server = vi.mocked(membership);
 
 // Everything works unless a test says otherwise.
@@ -19,6 +20,7 @@ beforeEach(() => {
     pub({ id: 'bar-6', name: 'Bar 6', address: '6 Hill Street', postcode: 'ML2 7AT' }),
     pub({ id: 'king-lud', name: 'King Lud', area: 'Craigneuk', position_is_exact: false }),
   ]);
+  vi.mocked(loadPrices).mockResolvedValue(new Map());
   server.joinNight.mockResolvedValue('joined');
   for (const change of ['startNight', 'leaveNight', 'rename', 'deleteAccount', 'markUsed'] as const)
     server[change].mockResolvedValue(undefined);
