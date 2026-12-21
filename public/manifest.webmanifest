@@ -2,7 +2,6 @@
   "name": "Wishaw pubs",
   "short_name": "Wishaw pubs",
   "description": "Helps friends pick a pub in Wishaw.",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

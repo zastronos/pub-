@@ -1,5 +1,6 @@
 import { isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { supabase } from './supabase';
+import { unwrap } from './unwrap';
 
 export interface Person {
   id: string;
@@ -20,14 +21,6 @@ export interface Membership {
 }
 
 export type JoinResult = 'joined' | 'wrong_code' | 'too_many_tries' | 'name_needed';
-
-/** Passes on the data, or throws, so callers have one way to hear about failures. */
-function unwrap<Result extends { data: unknown; error: Error | null }>(
-  result: Result,
-): Result['data'] {
-  if (result.error) throw result.error;
-  return result.data;
-}
 
 /** Who this phone belongs to and the night they are on, or null if nobody has joined on it yet. */
 export async function loadMembership(): Promise<Membership | null> {

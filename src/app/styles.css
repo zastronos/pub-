@@ -87,3 +87,15 @@ ol {
   border-radius: var(--radius);
   background: var(--card);
 }
+
+h1:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+}
+
+address {
+  font-style: normal;
+}

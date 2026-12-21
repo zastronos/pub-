@@ -59,3 +59,23 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  release:
+    name: Put the app live
+    if: github.event_name == 'push'
+    needs: [unit, database, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: scripts/publish.sh dist .
+        env:
+          GH_TOKEN: ${{ github.token }}

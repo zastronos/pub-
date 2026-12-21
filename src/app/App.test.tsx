@@ -1,13 +1,17 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Membership } from '../data/membership';
+import { links } from '../app/route';
 import { button, findHeading, noNight, onANight, server } from '../test/openApp';
 import { App } from './App';
 
 vi.mock('../data/membership');
+vi.mock('../data/pubs');
 
 describe('the connection', () => {
+  beforeEach(() => history.replaceState(null, '', links.night));
+
   it('can be tried again when the first load fails', async () => {
     server.loadMembership.mockRejectedValueOnce(new Error('offline'));
     render(<App />);

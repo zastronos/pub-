@@ -30,7 +30,7 @@ test('friends on the same link see each other', async ({ friend }) => {
 test('people stay signed in when the app is opened again', async ({ friend }) => {
   const ann = await friend('Ann');
   await ann.goto('./');
-  await expect(ann.getByRole('heading', { name: 'Your night' })).toBeVisible();
+  await expect(ann.getByRole('heading', { name: 'Pubs' })).toBeVisible();
 });
 
 test('a new night is only seen by people with its link', async ({ friend }) => {

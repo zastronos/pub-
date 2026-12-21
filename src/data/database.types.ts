@@ -5,6 +5,17 @@ export interface Database {
       people: ReadOnly<{ id: string; name: string }>;
       nights: ReadOnly<{ id: string; code: string; maker_id: string | null; ends_at: string }>;
       night_members: ReadOnly<{ person_id: string; night_id: string; joined_at: string }>;
+      pubs: ReadOnly<{
+        id: string;
+        town: string;
+        name: string;
+        area: string;
+        address: string;
+        postcode: string;
+        latitude: number;
+        longitude: number;
+        position_is_exact: boolean;
+      }>;
     };
     Views: Record<never, never>;
     Functions: {

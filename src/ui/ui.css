@@ -43,6 +43,10 @@ button:disabled {
   color: var(--card);
 }
 
+button.on-ground {
+  background: var(--card);
+}
+
 .secondary {
   background: var(--ground);
 }
@@ -99,4 +103,61 @@ button:disabled {
 [role='status']:empty {
   /* Takes no room, but stays on the page so that a screen reader hears it change. */
   margin-top: -12px;
+}
+
+a.button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border-radius: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.switch,
+.tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 28px;
+}
+
+.switch {
+  background: #e4e5e9;
+}
+
+.switch a,
+.tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch a[aria-current] {
+  background: var(--card);
+}
+
+.tabs {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  left: 50%;
+  width: min(280px, 100% - 32px);
+  background: var(--ink);
+  color: var(--card);
+  transform: translateX(-50%);
+}
+
+.tabs a[aria-current] {
+  background: var(--lager);
+  color: var(--ink);
+}
+
+/* Room for the floating tabs, so that they never cover the last thing on a screen. */
+.screen:has(+ .tabs) {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
 }

@@ -8,10 +8,10 @@ const code = ['**/*.{ts,tsx,js,mjs}'];
 const tests = ['**/*.test.{ts,tsx}', 'e2e/**'];
 
 /** camelCase for most things, PascalCase for types, UPPER_CASE allowed for constants. */
-const naming = (functions) => [
+const naming = (functions, variables = []) => [
   'error',
   { selector: 'function', format: functions },
-  { selector: 'variable', format: ['camelCase', 'UPPER_CASE'] },
+  { selector: 'variable', format: ['camelCase', 'UPPER_CASE', ...variables] },
   // The name comes from whatever is being taken apart, such as a database column.
   { selector: 'variable', modifiers: ['destructured'], format: null },
   { selector: ['parameter', 'method'], format: ['camelCase'], leadingUnderscore: 'allow' },
@@ -42,7 +42,9 @@ export default tseslint.config(
   { files: ['**/*.ts'], rules: { '@typescript-eslint/naming-convention': naming(['camelCase']) } },
   {
     files: ['**/*.tsx'],
-    rules: { '@typescript-eslint/naming-convention': naming(['camelCase', 'PascalCase']) },
+    rules: {
+      '@typescript-eslint/naming-convention': naming(['camelCase', 'PascalCase'], ['PascalCase']),
+    },
   },
   {
     files: code,
