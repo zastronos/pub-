@@ -62,4 +62,6 @@ To add, move or remove a pub, add a migration that changes the `pubs` table.
 
 Each feature has its own branch and pull request. Every pull request runs all the checks, and nothing goes into `main` until it has been reviewed.
 
+Each pull request also gets a working page of its own, at `https://zastronos.github.io/pub-/preview/pr-<number>/`. The pull request links to it with a **View deployment** button. It uses a separate practice database, so nothing done there touches real data, and it goes away when the pull request is closed. A pull request with new files in `supabase/migrations` needs them applied to the practice database before its preview works.
+
 Merging puts the app live: the checks run once more on `main`, and if they pass, the built app replaces the live page. New files in `supabase/migrations` have to be applied to the live database separately, straight after the merge.

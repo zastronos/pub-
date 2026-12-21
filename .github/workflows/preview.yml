@@ -1,0 +1,49 @@
+# Gives each pull request a working page of its own, on the practice database.
+name: Preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+env:
+  FOLDER: preview/pr-${{ github.event.number }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  publish:
+    name: Publish the preview
+    # A pull request from someone else's copy of the repository is not allowed to publish.
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: preview
+      url: https://zastronos.github.io/pub-/preview/pr-${{ github.event.number }}/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- --mode preview --base "/pub-/$FOLDER/"
+      # So that it cannot be mistaken for the real app on a Home Screen.
+      - run: sed -i "s/Wishaw pubs/Pubs PR ${{ github.event.number }}/" dist/index.html dist/manifest.webmanifest
+      - run: scripts/publish.sh dist "$FOLDER"
+
+  remove:
+    name: Remove the preview
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/publish.sh --remove "$FOLDER"
