@@ -2,7 +2,7 @@ import './prices.css';
 import type { Price, Prices } from '../data/prices';
 import type { ServerData } from '../data/useServerData';
 import { PriceForm } from './PriceForm';
-import { money, priceAge } from './prices';
+import { ESTIMATE, money, priceAge } from './prices';
 
 interface Props {
   pubId: string;
@@ -28,11 +28,16 @@ export function PriceCard({ pubId, prices: { data, failed, refresh } }: Props) {
 }
 
 function LatestPrice({ price }: { price: Price | undefined }) {
-  if (!price) return <p className="quiet">Nobody has added a price yet.</p>;
   return (
     <p>
-      <strong className="big-price">{money(price.pence)}</strong>
-      <span className="quiet">Last added: {priceAge(price.notedAt)}</span>
+      <strong className="big-price">
+        {price ? money(price.pence) : `About ${money(ESTIMATE)}`}
+      </strong>
+      <span className="quiet">
+        {price
+          ? `Last added: ${priceAge(price.notedAt)}`
+          : 'An estimate, until someone adds a real price.'}
+      </span>
     </p>
   );
 }

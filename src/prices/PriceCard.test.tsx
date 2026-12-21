@@ -26,7 +26,8 @@ const box = () => screen.getByRole('textbox', { name: 'Price of a pint' });
 describe('the price on a pub page', () => {
   it('can be typed in when there is none', async () => {
     const user = await openBar6();
-    expect(screen.getByText('Nobody has added a price yet.')).toBeVisible();
+    expect(screen.getByText('About £4.20')).toBeVisible();
+    expect(screen.getByText(/An estimate/)).toBeVisible();
 
     await user.click(box());
     await user.keyboard('3.79');
@@ -34,6 +35,7 @@ describe('the price on a pub page', () => {
 
     expect(addPrice).toHaveBeenCalledWith('bar-6', 379);
     expect(screen.getByText('£3.79')).toBeVisible();
+    expect(screen.queryByText(/An estimate/)).not.toBeInTheDocument();
     expect(screen.getByText('Last added: today')).toBeVisible();
     expect(screen.getByText('Saved £3.79.')).toBeVisible();
   });
@@ -71,7 +73,7 @@ describe('the price on a pub page', () => {
     await user.click(button('+10p'));
     await user.click(button('Save price'));
     expect(screen.getByText(/Check your connection/)).toBeVisible();
-    expect(box()).toHaveValue('£4.10');
+    expect(box()).toHaveValue('£4.30');
   });
 });
 
@@ -99,7 +101,7 @@ describe('undoing a price', () => {
     await user.click(button('Save price'));
     await user.click(button('Undo'));
     expect(screen.getByText(/too late to undo/)).toBeVisible();
-    expect(screen.getByText('£4.00')).toBeVisible();
+    expect(screen.getByText('£4.20')).toBeVisible();
   });
 });
 
@@ -126,15 +128,22 @@ describe('prices in the list', () => {
   it('explain themselves when nobody has added any', async () => {
     const user = await openApp(noNight);
     await user.click(button('Cheapest first'));
-    expect(screen.getByText(/Open a pub to add the first one/)).toBeVisible();
+    expect(screen.getByText(/These are all estimates/)).toBeVisible();
     expect(screen.queryByText('Cheapest pint')).not.toBeInTheDocument();
+  });
+
+  it('are never called the cheapest when they are only an estimate', async () => {
+    prices.set('king-lud', { pence: 450, notedAt: new Date() });
+    const user = await openApp(noNight);
+    await user.click(button('Cheapest first'));
+    expect(rows()).toEqual(['Bar 6Town centreabout £4.20estimate', 'King LudCraigneuk£4.50today']);
   });
 
   it('do not hide the pubs when they fail to load', async () => {
     vi.mocked(loadPrices).mockRejectedValue(new Error('offline'));
     const user = await openApp(noNight);
     expect(screen.getByText('Prices could not load. Trying again…')).toBeVisible();
-    expect(screen.queryByText('No price')).not.toBeInTheDocument();
+    expect(screen.queryByText('estimate')).not.toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: /Bar 6/ }));
     expect(await screen.findByText('The price could not load. Trying again…')).toBeVisible();
   });

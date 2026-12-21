@@ -2,11 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { addPrice, undoPrice } from '../data/prices';
 import { Problem } from '../ui/Problem';
 import { Refusal, useAction } from '../ui/useAction';
-import { HIGHEST, LOWEST, money, readMoney } from './prices';
+import { ESTIMATE, HIGHEST, LOWEST, money, readMoney } from './prices';
 
 const STEP = 10;
-/** Somewhere to start from in a pub without a price. */
-const USUAL = 400;
 
 interface SavedPrice {
   id: string;
@@ -15,11 +13,12 @@ interface SavedPrice {
 
 interface Props {
   pubId: string;
+  /** Missing when the pub only has an estimate. */
   latest: number | undefined;
   onChange: () => Promise<void>;
 }
 
-export function PriceForm({ pubId, latest = USUAL, onChange }: Props) {
+export function PriceForm({ pubId, latest = ESTIMATE, onChange }: Props) {
   // Undefined until someone changes it, so that it follows the latest price.
   const [draft, setDraft] = useState<string>();
   const [saved, setSaved] = useState<SavedPrice>();

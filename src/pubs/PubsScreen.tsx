@@ -48,6 +48,7 @@ interface ListProps {
 
 export function ListScreen({ pubs, prices: { data, failed }, cheapest, onCheapest }: ListProps) {
   const sorted = cheapest && data ? cheapestFirst(pubs, data) : pubs;
+  // An estimate is never called the cheapest, so this is missing when one comes first.
   const lowest = cheapest && sorted[0] ? data?.get(sorted[0].id)?.pence : undefined;
 
   return (
@@ -63,7 +64,9 @@ export function ListScreen({ pubs, prices: { data, failed }, cheapest, onCheapes
       </button>
       <p className="quiet" role="status">
         {!data && failed ? 'Prices could not load. Trying again…' : ''}
-        {cheapest && data?.size === 0 ? 'No prices yet. Open a pub to add the first one.' : ''}
+        {cheapest && data?.size === 0
+          ? 'These are all estimates. Open a pub to add a real price.'
+          : ''}
       </p>
       <ul className="pubs">
         {sorted.map((pub) => (

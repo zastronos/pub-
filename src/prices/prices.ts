@@ -5,6 +5,9 @@ import type { Pub } from '../data/pubs';
 export const LOWEST = 100;
 export const HIGHEST = 1500;
 
+/** What a pint is taken to cost until someone adds a real price. */
+export const ESTIMATE = 420;
+
 const DAY = 24 * 60 * 60 * 1000;
 
 export function money(pence: number): string {
@@ -30,8 +33,9 @@ export function priceAge(notedAt: Date, now = new Date()): string {
   return notedAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-/** Puts pubs in order of price. Ones without a price go last, and equal ones stay in order. */
+/** Puts pubs in order of price. Where they are equal, a real price goes before an estimate. */
 export function cheapestFirst(pubs: Pub[], prices: Prices): Pub[] {
-  const pence = (pub: Pub) => prices.get(pub.id)?.pence ?? HIGHEST + 1;
+  // Half a penny is enough to settle a tie, because real prices are whole pennies.
+  const pence = (pub: Pub) => prices.get(pub.id)?.pence ?? ESTIMATE + 0.5;
   return [...pubs].sort((a, b) => pence(a) - pence(b));
 }

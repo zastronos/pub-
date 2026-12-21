@@ -41,6 +41,8 @@ test('the cheapest pub comes first when asked', async ({ friend }) => {
 
   const first = ann.getByRole('main').getByRole('listitem').first();
   await expect(first).not.toContainText('Melody');
+  // No test adds a price here, so it keeps its estimate.
+  await expect(ann.getByRole('link', { name: /Robin’s Bar/ })).toContainText('about £4.20');
   await ann.getByRole('button', { name: 'Cheapest first' }).click();
   await expect(first).toContainText('Cheapest pint');
   await expect(first).toContainText('The Melody Bar');
