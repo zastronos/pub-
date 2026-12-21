@@ -3,6 +3,7 @@ import type { Pub } from '../data/pubs';
 import type { PubFacts } from '../data/usePubFacts';
 import { mapsLink } from './places';
 import { links } from '../app/route';
+import { CheckInCard } from '../checkIns/CheckInCard';
 import { BusyCard } from '../busyness/BusyCard';
 import { PriceCard } from '../prices/PriceCard';
 import { Header } from '../ui/Header';
@@ -29,6 +30,12 @@ export function PubScreen({ pub, facts, membership }: Props) {
             pubId={pub.id}
             notes={facts.notes}
             membership={membership}
+          />
+          <CheckInCard
+            key={`here-${pub.id}`}
+            pubId={pub.id}
+            checkIns={facts.checkIns}
+            isOnNight={!!membership.night}
           />
           <section className="card" aria-labelledby="where-title">
             <h2 id="where-title">Where it is</h2>

@@ -1,3 +1,4 @@
+import { loadCheckIns, type CheckIn } from './checkIns';
 import { loadNotes, type Notes } from './notes';
 import { loadPrices, type Prices } from './prices';
 import { useServerData, type ServerData } from './useServerData';
@@ -6,9 +7,15 @@ import { useServerData, type ServerData } from './useServerData';
 export interface PubFacts {
   prices: ServerData<Prices>;
   notes: ServerData<Notes>;
+  /** Only from this person's night. */
+  checkIns: ServerData<CheckIn[]>;
 }
 
-/** Every pub's price and busyness, kept up to date as friends add them. */
+/** Kept up to date as friends add things. */
 export function usePubFacts(): PubFacts {
-  return { prices: useServerData(loadPrices), notes: useServerData(loadNotes) };
+  return {
+    prices: useServerData(loadPrices),
+    notes: useServerData(loadNotes),
+    checkIns: useServerData(loadCheckIns),
+  };
 }

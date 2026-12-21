@@ -5,6 +5,7 @@ export interface Database {
       people: ReadOnly<{ id: string; name: string }>;
       nights: ReadOnly<{ id: string; code: string; maker_id: string | null; ends_at: string }>;
       night_members: ReadOnly<{ person_id: string; night_id: string; joined_at: string }>;
+      check_ins: ReadOnly<{ person_id: string; night_id: string; pub_id: string; ends_at: string }>;
       pubs: ReadOnly<{
         id: string;
         town: string;
@@ -46,6 +47,8 @@ export interface Database {
       add_price: { Args: { pub_id: string; pence: number }; Returns: string };
       add_note: { Args: { pub_id: string; level: number; source: string }; Returns: string };
       undo_note: { Args: { note_id: string }; Returns: boolean };
+      check_in: { Args: { pub_id: string }; Returns: boolean };
+      check_out: NoArgs<undefined>;
       undo_price: { Args: { price_id: string }; Returns: boolean };
     };
   };
