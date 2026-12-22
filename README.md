@@ -39,7 +39,7 @@ The first time, run `npx playwright install chromium webkit` before `npm run e2e
 | `src/busyness`        | How busy each pub is, and adding a note                              |
 | `src/amenities`       | What each pub has, such as a pool table                              |
 | `src/checkIns`        | Which friends are at which pub                                       |
-| `src/favourites`      | A person's favourite pubs, kept on their phone                       |
+| `src/favourites`      | A person's favourite pubs, on their phone and their account          |
 | `src/votes`           | Voting on where to go                                                |
 | `src/account`         | A person's own name, account and sign-in code                        |
 | `src/data`            | Everything that talks to the database. Nothing else may              |

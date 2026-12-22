@@ -12,6 +12,7 @@ import { Offline } from '../ui/Offline';
 import { Tabs } from '../ui/Tabs';
 import { useHash } from './useHash';
 import { useMembership } from '../data/useMembership';
+import { useCopiedFavourites } from '../favourites/useCopiedFavourites';
 import { usePubFacts } from '../data/usePubFacts';
 import { usePubs } from '../data/usePubs';
 import { Welcome } from '../welcome/Welcome';
@@ -94,6 +95,7 @@ interface MemberProps {
 function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
   const { pubs, failed, retry } = usePubs();
   const facts = usePubFacts();
+  useCopiedFavourites(membership.me.id);
   // Kept here so that it stays the same after a look at one of the pubs.
   const [order, setOrder] = useState<Order>('name');
 

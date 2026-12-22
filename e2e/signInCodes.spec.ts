@@ -10,6 +10,10 @@ test('someone gets their account back on a new phone', async ({ browser, friend 
   expect(shown.violations).toEqual([]);
   await ann.getByRole('button', { name: 'Done' }).click();
   await expect(ann.getByText(code)).toBeHidden();
+  await ann.goto('./#/pub/king-lud');
+  const saved = ann.waitForResponse(/save_favourites/);
+  await ann.getByRole('button', { name: 'Favourite' }).click();
+  await saved;
 
   const context = await browser.newContext();
   const newPhone = await context.newPage();
@@ -22,6 +26,8 @@ test('someone gets their account back on a new phone', async ({ browser, friend 
   await codeBox.fill(code);
   await newPhone.getByRole('button', { name: 'Sign in' }).click();
 
+  await newPhone.getByRole('link', { name: 'Favourites' }).click();
+  await expect(newPhone.getByRole('listitem').filter({ hasText: 'King Lud' })).toBeVisible();
   await newPhone.getByRole('link', { name: 'Tonight' }).click();
   await expect(newPhone.getByRole('listitem').filter({ hasText: 'Ann (you)' })).toBeVisible();
   await bob.reload();

@@ -7,13 +7,14 @@ import * as membership from '../data/membership';
 import type { Membership } from '../data/membership';
 import { loadAmenities } from '../data/amenities';
 import { loadCheckIns } from '../data/checkIns';
+import { loadFavourites } from '../data/favourites';
 import { loadNotes } from '../data/notes';
 import { loadPrices } from '../data/prices';
 import { loadPubs } from '../data/pubs';
 import { loadVote } from '../data/votes';
 import { pub } from './pubs';
 
-/** The database calls. A test file that uses this has to `vi.mock` it, `data/amenities`, `data/checkIns`, `data/notes`, `data/prices`, `data/pubs` and `data/votes`. */
+/** The database calls. A test file that uses this has to `vi.mock` it, `data/amenities`, `data/checkIns`, `data/favourites`, `data/notes`, `data/prices`, `data/pubs` and `data/votes`. */
 export const server = vi.mocked(membership);
 
 export const signInCode = 'ann#2212-K7QM9X';
@@ -28,6 +29,7 @@ beforeEach(() => {
   ]);
   vi.mocked(loadAmenities).mockResolvedValue(new Map());
   vi.mocked(loadCheckIns).mockResolvedValue([]);
+  vi.mocked(loadFavourites).mockResolvedValue([]);
   vi.mocked(loadNotes).mockResolvedValue(new Map());
   vi.mocked(loadVote).mockResolvedValue(null);
   vi.mocked(loadPrices).mockResolvedValue(new Map());
