@@ -1,7 +1,8 @@
-import type { Notes } from '../data/notes';
+import type { Average, Notes } from '../data/notes';
 import type { Prices } from '../data/prices';
 import type { Pub } from '../data/pubs';
 import { isFresh } from '../busyness/busyness';
+import { usualNow } from '../busyness/usual';
 import { ESTIMATE } from '../prices/constants';
 
 export type Order = 'name' | 'cheapest' | 'busiest';
@@ -22,16 +23,24 @@ export function cheapestFirst(pubs: Pub[], prices: Prices): Arranged {
   return { pubs: sorted, best: sorted.filter((pub) => lowest && pence(pub) === lowest) };
 }
 
-/** Puts pubs with a note from the last hour first, then older notes, then the rest. */
-export function busiestFirst(pubs: Pub[], notes: Notes, now = new Date()): Arranged {
+/**
+ * Puts pubs with a note from the last hour first, then older notes. The rest follow in order of how
+ * busy they usually are, because a guess never goes above what someone has said.
+ */
+export function busiestFirst(
+  pubs: Pub[],
+  notes: Notes,
+  averages?: Average[],
+  now = new Date(),
+): Arranged {
   const rank = (pub: Pub) => {
     const note = notes.get(pub.id);
-    if (!note) return -1;
-    return note.level + (isFresh(note, now) ? 10 : 0);
+    if (!note) return usualNow(pub.id, averages, now)?.level ?? -1;
+    return note.level + (isFresh(note, now) ? 20 : 10);
   };
   const time = (pub: Pub) => notes.get(pub.id)?.notedAt.getTime() ?? 0;
   const sorted = [...pubs].sort((a, b) => rank(b) - rank(a) || time(b) - time(a));
   // Nowhere is "the busiest" on an evening when every pub is quiet.
-  const best = sorted.slice(0, 1).filter((pub) => rank(pub) >= 12);
+  const best = sorted.slice(0, 1).filter((pub) => rank(pub) >= 22);
   return { pubs: sorted, best };
 }

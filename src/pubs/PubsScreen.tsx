@@ -93,9 +93,9 @@ export function ListScreen({ view, pubs, facts, order, onOrder }: ListProps) {
   );
 }
 
-function arrange(pubs: Pub[], { prices, notes }: PubFacts, order: Order): Arranged {
+function arrange(pubs: Pub[], { prices, notes, averages }: PubFacts, order: Order): Arranged {
   if (order === 'cheapest' && prices.data) return cheapestFirst(pubs, prices.data);
-  if (order === 'busiest' && notes.data) return busiestFirst(pubs, notes.data);
+  if (order === 'busiest' && notes.data) return busiestFirst(pubs, notes.data, averages.data);
   return { pubs, best: [] };
 }
 
@@ -106,6 +106,6 @@ function hint(facts: PubFacts, order: Order): string {
   if (order === 'cheapest' && prices.data?.size === 0)
     return 'These are all estimates. Open a pub to add a real price.';
   if (order === 'busiest' && notes.data?.size === 0)
-    return 'No notes in the last 3 hours. Open a pub to say how busy it is.';
+    return 'No notes in the last 3 hours, so this is only a guess. Open a pub to say how busy it is.';
   return '';
 }

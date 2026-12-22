@@ -2,6 +2,7 @@ import type { Night } from '../data/membership';
 import type { Pub } from '../data/pubs';
 import type { PubFacts } from '../data/usePubFacts';
 import { castVote, type VoteOption } from '../data/votes';
+import { busyLine, usualNow } from '../busyness/usual';
 import { AddPub } from './AddPub';
 import { CloseVote } from './CloseVote';
 import { MOST_OPTIONS } from './constants';
@@ -34,7 +35,10 @@ export function Ballot({ options, pubs, facts, night, busy, act }: Props) {
               <OptionButton
                 pub={pub}
                 price={facts.prices.data?.get(pubId)}
-                note={facts.notes.data?.get(pubId)}
+                busyness={busyLine(
+                  facts.notes.data?.get(pubId),
+                  usualNow(pubId, facts.averages.data),
+                )}
                 voters={voters}
                 isMine={isMine}
                 busy={busy}

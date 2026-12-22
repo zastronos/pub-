@@ -29,6 +29,27 @@ export async function loadNotes(): Promise<Notes> {
   );
 }
 
+/** Part of a day at the pub. Late is after midnight. */
+export type Band = 'day' | 'evening' | 'night' | 'late';
+
+export interface Slot {
+  /** From 1 for Monday to 7 for Sunday. */
+  day: number;
+  band: Band;
+}
+
+/** How busy a pub is on average at one time of the week. */
+export interface Average extends Slot {
+  pubId: string;
+  level: Level;
+}
+
+/** The averages for every pub and time that has had enough notes. */
+export async function loadAverages(): Promise<Average[]> {
+  const rows = unwrap(await supabase.from('usual_notes').select('pub_id, day, band, level'));
+  return (rows ?? []).map(({ pub_id, ...average }) => ({ pubId: pub_id, ...average }));
+}
+
 /** Adds a note, and gives back the ID that can undo it. */
 export async function addNote(pubId: string, level: Level, source: Source): Promise<string> {
   return unwrap(await supabase.rpc('add_note', { pub_id: pubId, level, source })) as string;
