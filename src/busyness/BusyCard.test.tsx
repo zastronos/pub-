@@ -1,7 +1,7 @@
-import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { links } from '../app/route';
-import { addNote, loadNotes, undoNote, type Note } from '../data/notes';
+import { addNote, loadAverages, loadNotes, undoNote, type Note } from '../data/notes';
 import { button, noNight, onANight, openApp } from '../test/openApp';
 
 vi.mock('../data/membership');
@@ -105,5 +105,52 @@ describe('busyness in the list', () => {
     const user = await openApp(noNight);
     await user.click(button('Busiest first'));
     expect(screen.getByText(/No notes in the last 3 hours/)).toBeVisible();
+  });
+});
+
+describe('how busy a pub usually is', () => {
+  const setNow = (at: string) => vi.useFakeTimers({ now: new Date(at), toFake: ['Date'] });
+  afterEach(() => vi.useRealTimers());
+
+  it('stands in until someone says', async () => {
+    setNow('2026-12-25T21:00Z');
+    const user = await openBar6();
+    expect(screen.getByText('Usually busy')).toBeVisible();
+    expect(screen.getByText('Our guess for this time')).toBeVisible();
+    await user.click(button('Dead'));
+    expect(screen.queryByText('Usually busy')).not.toBeInTheDocument();
+  });
+
+  it('goes by past notes once there are enough', async () => {
+    setNow('2026-12-25T21:00Z');
+    vi.mocked(loadAverages).mockResolvedValue([
+      { pubId: 'bar-6', day: 5, band: 'night', level: 3 },
+    ]);
+    await openBar6();
+    expect(screen.getByText('Usually rammed')).toBeVisible();
+    expect(screen.getByText('The average of past notes at this time')).toBeVisible();
+  });
+
+  it('is left out when the pubs are shut', async () => {
+    setNow('2026-12-25T04:00Z');
+    await openBar6();
+    expect(screen.queryByText(/^Usually/)).not.toBeInTheDocument();
+  });
+
+  it('can be seen for the whole week', async () => {
+    const user = await openBar6();
+    await user.click(screen.getByText('See a usual week'));
+    const friday = screen.getByRole('row', { name: /^Fri/ });
+    expect(
+      within(friday)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    ).toEqual(['Dead', 'Quiet', 'Busy']);
+  });
+
+  it('shows in the list', async () => {
+    setNow('2026-12-25T21:00Z');
+    await openApp(noNight);
+    expect(screen.getAllByText('Usually busy')).toHaveLength(2);
   });
 });
