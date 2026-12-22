@@ -7,14 +7,14 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'supabase/functions/**/*.test.ts'],
     setupFiles: 'src/test/setup.ts',
     // Unit tests never reach a database, but the client will not start without an address.
     env: { VITE_SUPABASE_URL: 'http://unit-tests.invalid', VITE_SUPABASE_KEY: 'unit-tests' },
     restoreMocks: true,
     unstubGlobals: true,
     coverage: {
-      include: ['src/**/*.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'supabase/functions/*/tell.ts'],
       exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
       thresholds: { statements: 90, branches: 85, functions: 90, lines: 90 },
     },

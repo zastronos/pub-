@@ -1,3 +1,4 @@
+import { tellFriends } from './arrivals';
 import { byName, loadFriends, type Friend } from './friends';
 import { supabase } from './supabase';
 import { unwrap } from './unwrap';
@@ -21,9 +22,12 @@ export async function loadCheckIns(): Promise<CheckIn[]> {
     .sort(byName);
 }
 
-/** Checks in, and out of anywhere else. False for someone who is not on a night. */
+/** Checks in, out of anywhere else, and tells friends. False for someone who is not on a night. */
 export async function checkIn(pubId: string): Promise<boolean> {
-  return unwrap(await supabase.rpc('check_in', { pub_id: pubId })) as boolean;
+  const isOnNight = unwrap(await supabase.rpc('check_in', { pub_id: pubId })) as boolean;
+  // Not waited for, and a failure is not shown, because the check-in itself has worked.
+  if (isOnNight) tellFriends().catch(() => {});
+  return isOnNight;
 }
 
 export async function checkOut() {

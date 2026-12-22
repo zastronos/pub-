@@ -12,7 +12,8 @@ export default defineConfig({
   projects: [
     // Everyone uses an iPhone, so Safari's engine is the one that matters most.
     { name: 'iphone', use: devices['iPhone 14'] },
-    { name: 'chromium', use: devices['Desktop Chrome'] },
+    // The whole of Chrome. Playwright's usual cut-down version cannot show notifications.
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } },
   ],
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
