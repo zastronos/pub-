@@ -5,6 +5,7 @@ import { mapsLink } from './places';
 import { links } from '../app/route';
 import { CheckInCard } from '../checkIns/CheckInCard';
 import { BusyCard } from '../busyness/BusyCard';
+import { FavouriteButton } from '../favourites/FavouriteButton';
 import { PriceCard } from '../prices/PriceCard';
 import { Header } from '../ui/Header';
 
@@ -24,6 +25,7 @@ export function PubScreen({ pub, facts, membership }: Props) {
       {pub ? (
         <>
           <Header title={pub.name}>{pub.area}</Header>
+          <FavouriteButton pubId={pub.id} />
           <PriceCard key={`price-${pub.id}`} pubId={pub.id} prices={facts.prices} />
           <BusyCard
             key={`busy-${pub.id}`}

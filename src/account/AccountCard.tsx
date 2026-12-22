@@ -3,6 +3,7 @@ import { deleteAccount, rename, type Person } from '../data/membership';
 import { ConfirmButton } from '../ui/ConfirmButton';
 import { Problem } from '../ui/Problem';
 import { Refusal, useAction } from '../ui/useAction';
+import { forgetFavourites } from '../favourites/useFavourites';
 import { NameField } from './NameField';
 
 interface Props {
@@ -38,7 +39,7 @@ export function AccountCard({ me, onChange }: Props) {
         warning="Your name and everything saved about you is deleted straight away. This cannot be undone."
         confirmLabel="Delete"
         busy={busy}
-        onConfirm={() => run(() => deleteAccount().then(onChange))}
+        onConfirm={() => run(() => deleteAccount().then(forgetFavourites).then(onChange))}
       />
     </section>
   );

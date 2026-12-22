@@ -2,8 +2,9 @@ import './pubs.css';
 import { lazy, Suspense } from 'react';
 import type { Pub } from '../data/pubs';
 import type { PubFacts } from '../data/usePubFacts';
-import { FILTERS } from './constants';
+import { FILTERS, VIEWS, type View } from './constants';
 import { busiestFirst, cheapestFirst, type Arranged, type Order } from './order';
+import { useFavourites } from '../favourites/useFavourites';
 import { PubRow } from './PubRow';
 import { links } from '../app/route';
 import { Header } from '../ui/Header';
@@ -11,17 +12,20 @@ import { Header } from '../ui/Header';
 // The map code is bigger than the rest of the app put together, so it waits until it is wanted.
 const PubMap = lazy(() => import('./PubMap'));
 
-function PubsHeader({ count, view }: { count: number; view: 'list' | 'map' }) {
+function PubsHeader({ count, view }: { count: number; view: View }) {
   return (
     <>
       <Header title="Pubs">{`${count} in and around Wishaw`}</Header>
       <nav className="switch" aria-label="View">
-        <a href={links.pubs} aria-current={view === 'list' ? 'page' : undefined}>
-          List
-        </a>
-        <a href={links.map} aria-current={view === 'map' ? 'page' : undefined}>
-          Map
-        </a>
+        {VIEWS.map((option) => (
+          <a
+            key={option.view}
+            href={links[option.view]}
+            aria-current={option.view === view ? 'page' : undefined}
+          >
+            {option.label}
+          </a>
+        ))}
       </nav>
     </>
   );
@@ -39,19 +43,22 @@ export function MapScreen({ pubs, facts }: { pubs: Pub[]; facts: PubFacts }) {
 }
 
 interface ListProps {
+  view: Exclude<View, 'map'>;
   pubs: Pub[];
   facts: PubFacts;
   order: Order;
   onOrder: (order: Order) => void;
 }
 
-export function ListScreen({ pubs, facts, order, onOrder }: ListProps) {
-  const arranged = arrange(pubs, facts, order);
+export function ListScreen({ view, pubs, facts, order, onOrder }: ListProps) {
+  const favourites = useFavourites();
+  const shown = view === 'favourites' ? pubs.filter(({ id }) => favourites.has(id)) : pubs;
+  const arranged = arrange(shown, facts, order);
   const badge = FILTERS.find((filter) => filter.order === order)?.badge;
 
   return (
     <>
-      <PubsHeader count={pubs.length} view="list" />
+      <PubsHeader count={pubs.length} view={view} />
       <div className="filters" role="group" aria-label="Order">
         {FILTERS.map((filter) => (
           <button
@@ -68,6 +75,9 @@ export function ListScreen({ pubs, facts, order, onOrder }: ListProps) {
       <p className="quiet" role="status">
         {hint(facts, order)}
       </p>
+      {shown.length === 0 && view === 'favourites' ? (
+        <p className="card">No favourites yet. Open a pub and tap Favourite to add it here.</p>
+      ) : null}
       <ul className="pubs">
         {arranged.pubs.map((pub) => (
           <li key={pub.id}>

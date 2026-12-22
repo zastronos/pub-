@@ -104,5 +104,7 @@ function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
     );
   }
   if (route.screen === 'map') return <MapScreen pubs={pubs} facts={facts} />;
-  return <ListScreen pubs={pubs} facts={facts} order={order} onOrder={setOrder} />;
+  return (
+    <ListScreen view={route.screen} pubs={pubs} facts={facts} order={order} onOrder={setOrder} />
+  );
 }
