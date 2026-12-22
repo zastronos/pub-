@@ -25,6 +25,7 @@ export default tseslint.config(
   tseslint.configs.strict,
   { files: ['src/**/*.{ts,tsx}'], ...reactHooks.configs.flat['recommended-latest'] },
   { files: ['scripts/**'], languageOptions: { globals: globals.node } },
+  { files: ['public/sw.js'], languageOptions: { globals: globals.serviceworker } },
   { files: ['src/**/*.{ts,tsx}'], languageOptions: { globals: globals.browser } },
 
   // Size. Style sheets and SQL are held to the same length by scripts/checkFileLength.mjs.

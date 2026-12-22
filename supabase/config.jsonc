@@ -9,6 +9,8 @@
   "local_smtp": { "enabled": false },
   "storage": { "enabled": false },
   "analytics": { "enabled": false },
+  // Tells friends about arrivals. It checks who is signed in itself.
+  "functions": { "arrivals": { "verify_jwt": false } },
   "auth": {
     // Friends sign in with a name only. The live project needs the same setting switched on.
     "enable_anonymous_sign_ins": true,

@@ -4,6 +4,7 @@ import { ConfirmButton } from '../ui/ConfirmButton';
 import { Problem } from '../ui/Problem';
 import { Refusal, useAction } from '../ui/useAction';
 import { forgetFavourites } from '../favourites/useFavourites';
+import { unsubscribe } from '../notifications/phone';
 import { NameField } from './NameField';
 import { NewSignInCode } from './NewSignInCode';
 
@@ -25,6 +26,14 @@ export function AccountCard({ me, onChange }: Props) {
     });
   }
 
+  async function remove() {
+    await deleteAccount();
+    forgetFavourites();
+    // The server has already forgotten this phone, so it does not matter if this fails.
+    await unsubscribe().catch(() => {});
+    await onChange();
+  }
+
   return (
     <section className="card" aria-labelledby="account-title">
       <h2 id="account-title">You</h2>
@@ -41,7 +50,7 @@ export function AccountCard({ me, onChange }: Props) {
         warning="Your name and everything saved about you is deleted straight away. This cannot be undone."
         confirmLabel="Delete"
         busy={busy}
-        onConfirm={() => run(() => deleteAccount().then(forgetFavourites).then(onChange))}
+        onConfirm={() => run(remove)}
       />
     </section>
   );

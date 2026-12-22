@@ -91,6 +91,8 @@ export interface Database {
       undo_note: { Args: { note_id: string }; Returns: boolean };
       check_in: { Args: { pub_id: string }; Returns: boolean };
       check_out: NoArgs<undefined>;
+      save_phone: { Args: { endpoint: string; p256dh: string; auth: string }; Returns: undefined };
+      forget_phone: NoArgs<undefined>;
       start_vote: { Args: { pub_ids: string[] }; Returns: boolean };
       suggest_pub: { Args: { pub_id: string }; Returns: boolean };
       cast_vote: { Args: { pub_id: string | null }; Returns: boolean };

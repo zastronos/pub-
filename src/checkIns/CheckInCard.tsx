@@ -67,7 +67,8 @@ function Here({ pubId, checkIns, onChange }: HereProps) {
       <Problem>{problem}</Problem>
       <p className="quiet small">
         {myPub && !isHere ? 'This checks you out of the pub you are in now. ' : ''}
-        Only people on your night see this. It ends after 3 hours, or at 6am.
+        Only people on your night see this, and they may get a notification. It ends after 3 hours,
+        or at 6am.
       </p>
     </>
   );

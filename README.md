@@ -39,6 +39,7 @@ The first time, run `npx playwright install chromium webkit` before `npm run e2e
 | `src/busyness`        | How busy each pub is or usually is, and adding a note                |
 | `src/amenities`       | What each pub has, such as a pool table                              |
 | `src/checkIns`        | Which friends are at which pub                                       |
+| `src/notifications`   | Turning on notifications about friends arriving at a pub             |
 | `src/favourites`      | A person's favourite pubs, on their phone and their account          |
 | `src/votes`           | Voting on where to go                                                |
 | `src/account`         | A person's own name, account and sign-in code                        |
@@ -48,8 +49,11 @@ The first time, run `npx playwright install chromium webkit` before `npm run e2e
 | `e2e`                 | End-to-end tests                                                     |
 | `supabase/migrations` | The tables, and the rules on who can see and change what             |
 | `supabase/tests`      | Tests of those rules                                                 |
+| `supabase/functions`  | `arrivals`, which sends the notifications                            |
 
 Each part of the app gets its own folder in `src`, with its unit tests beside the code.
+
+A check-in calls the `arrivals` function, which notifies everyone else on the night who has turned that on, once for each pub. `public/sw.js` shows the notification on their phone. The function makes its own signing keys the first time it runs, and they stay in the database.
 
 Nobody can write to a table directly: every change goes through a database function that checks it first. `.env.production` points the released app at the live database, and the key in it is meant to be public.
 
@@ -69,4 +73,4 @@ Each feature has its own branch and pull request. Every pull request runs all th
 
 Each pull request also gets a working page of its own, at `https://zastronos.github.io/pub-/preview/pr-<number>/`. The pull request links to it with a **View deployment** button. It uses a separate practice database, so nothing done there touches real data, and it goes away when the pull request is closed. A pull request with new files in `supabase/migrations` needs them applied to the practice database before its preview works.
 
-Merging puts the app live: the checks run once more on `main`, and if they pass, the built app replaces the live page. New files in `supabase/migrations` have to be applied to the live database separately, straight after the merge.
+Merging puts the app live: the checks run once more on `main`, and if they pass, the built app replaces the live page. New files in `supabase/migrations` have to be applied to the live database separately, straight after the merge. The same goes for changes to `supabase/functions`.

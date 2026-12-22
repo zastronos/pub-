@@ -6,6 +6,7 @@ import type { Membership } from '../data/membership';
 import { NightCard } from './NightCard';
 import { StartNightCard } from './StartNightCard';
 import { VoteCard } from '../votes/VoteCard';
+import { NotificationsCard } from '../notifications/NotificationsCard';
 import { Header } from '../ui/Header';
 
 interface Props {
@@ -29,6 +30,7 @@ export function NightScreen({ membership, code, pubs, facts, onJoined, onChange 
       {night ? (
         <>
           <VoteCard key={`vote-${night.code}`} night={night} pubs={pubs} facts={facts} />
+          <NotificationsCard />
           <NightCard
             key={`night-${night.code}`}
             me={me}
