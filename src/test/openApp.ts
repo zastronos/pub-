@@ -23,6 +23,8 @@ export const signInCode = 'ann#2212-K7QM9X';
 beforeEach(() => {
   vi.resetAllMocks();
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  server.makeSignInCode.mockResolvedValue(signInCode);
+  server.signInWithCode.mockResolvedValue('signed_in');
   vi.mocked(loadPubs).mockResolvedValue([
     pub({ id: 'bar-6', name: 'Bar 6', address: '6 Hill Street', postcode: 'ML2 7AT' }),
     pub({ id: 'king-lud', name: 'King Lud', area: 'Craigneuk', position_is_exact: false }),
@@ -35,8 +37,6 @@ beforeEach(() => {
   vi.mocked(loadPrices).mockResolvedValue(new Map());
   server.joinNight.mockResolvedValue('joined');
   server.startFirstNight.mockResolvedValue('started');
-  server.makeSignInCode.mockResolvedValue(signInCode);
-  server.signInWithCode.mockResolvedValue('signed_in');
   for (const change of ['startNight', 'leaveNight', 'rename', 'deleteAccount', 'markUsed'] as const)
     server[change].mockResolvedValue(undefined);
 });
