@@ -6,6 +6,7 @@ import { loadPrices } from '../data/prices';
 import * as votes from '../data/votes';
 import type { Vote } from '../data/votes';
 import { button, findHeading, onANight, onSomeoneElsesNight, openApp } from '../test/openApp';
+import { price } from '../test/pubs';
 
 vi.mock('../data/membership');
 vi.mock('../data/amenities');
@@ -49,8 +50,7 @@ async function openVote(membership: Membership = onANight) {
 
 describe('a vote', () => {
   it('starts with the cheapest pubs', async () => {
-    const price = { pence: 390, notedAt: new Date() };
-    vi.mocked(loadPrices).mockResolvedValue(new Map([['king-lud', price]]));
+    vi.mocked(loadPrices).mockResolvedValue(new Map([['king-lud', price(390)]]));
     server.startVote.mockImplementation(() => {
       vote = between([], []);
       return Promise.resolve(true);

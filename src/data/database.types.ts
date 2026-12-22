@@ -28,8 +28,14 @@ export interface Database {
       }>;
     };
     Views: {
-      latest_prices: {
-        Row: { pub_id: string; pence: number; noted_at: string };
+      average_prices: {
+        Row: {
+          pub_id: string;
+          pence: number;
+          price_count: number;
+          latest_pence: number;
+          noted_at: string;
+        };
         Relationships: [];
       };
       latest_notes: {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { pub } from '../test/pubs';
+import { price, pub } from '../test/pubs';
 import { leaders, suggestions } from './tally';
 
 const option = (pubId: string, votes: number) => ({
@@ -11,8 +11,8 @@ it('suggests the four cheapest pubs, with the busiest first when prices match', 
   const pubs = ['a', 'b', 'c', 'd', 'e'].map((id) => pub({ id }));
   const notedAt = new Date();
   const prices = new Map([
-    ['b', { pence: 390, notedAt }],
-    ['c', { pence: 500, notedAt }],
+    ['b', price(390)],
+    ['c', price(500)],
   ]);
   const notes = new Map([['e', { level: 2, source: 'there', notedAt, authorId: null } as const]]);
   expect(suggestions(pubs, prices, notes).map(({ id }) => id)).toEqual(['b', 'e', 'a', 'd']);

@@ -6,8 +6,10 @@ import { expect, test } from './friends';
 // one pub each and never count on it starting without a price.
 const pubPage = (id: string) => `./#/pub/${id}`;
 
+const priceBox = (page: Page) => page.getByRole('textbox', { name: 'Price of a pint' });
+
 async function savePrice(page: Page, price: string) {
-  await page.getByRole('textbox', { name: 'Price of a pint' }).fill(price);
+  await priceBox(page).fill(price);
   await page.getByRole('button', { name: 'Save price' }).click();
   await expect(page.getByText(`Saved £${price}.`)).toBeVisible();
 }
@@ -24,13 +26,16 @@ test('a price one friend adds is there for the others, and can be undone', async
 
   const bob = await friend('Bob');
   await bob.goto(pubPage(id));
-  await expect(bob.getByText('£5.25')).toBeVisible();
-  await expect(bob.getByText('Last added: today')).toBeVisible();
+  // The box starts at the latest price. The big one is an average, which earlier tests can change.
+  await expect(priceBox(bob)).toHaveValue('£5.25');
+  await expect(
+    bob.getByText(/The average of \d recent prices\. Latest: £5\.25, today/),
+  ).toBeVisible();
 
   await ann.getByRole('button', { name: 'Undo' }).click();
-  await expect(ann.locator('.big-price')).toHaveText('£4.35');
+  await expect(priceBox(ann)).toHaveValue('£4.35');
   await bob.reload();
-  await expect(bob.locator('.big-price')).toHaveText('£4.35');
+  await expect(priceBox(bob)).toHaveValue('£4.35');
 });
 
 test('the cheapest pub comes first when asked', async ({ friend }) => {

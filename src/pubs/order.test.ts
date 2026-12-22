@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Level, Note } from '../data/notes';
 import type { Price } from '../data/prices';
-import { pub } from '../test/pubs';
+import { price, pub } from '../test/pubs';
 import { busiestFirst, cheapestFirst, type Arranged } from './order';
 
 const pubs = ['a', 'b', 'c', 'd', 'e'].map((id) => pub({ id }));
@@ -9,9 +9,7 @@ const ids = ({ pubs, best }: Arranged) => [pubs, best].map((list) => list.map(({
 
 describe('cheapestFirst', () => {
   const prices = (all: Record<string, number>) =>
-    new Map<string, Price>(
-      Object.entries(all).map(([id, pence]) => [id, { pence, notedAt: new Date() }]),
-    );
+    new Map<string, Price>(Object.entries(all).map(([id, pence]) => [id, price(pence)]));
 
   it('puts real prices before equal estimates', () => {
     const arranged = cheapestFirst(pubs, prices({ b: 450, c: 380, d: 450, e: 420 }));

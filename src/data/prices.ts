@@ -2,17 +2,29 @@ import { supabase } from './supabase';
 import { unwrap } from './unwrap';
 
 export interface Price {
+  /** The average of the recent prices. */
   pence: number;
+  /** How many prices the average is from. */
+  count: number;
+  /** The newest price, and when it was added. */
+  latestPence: number;
   notedAt: Date;
 }
 
-/** The newest price for each pub that has one, by the pub's ID. */
+/** The price for each pub that has one, by the pub's ID. */
 export type Prices = ReadonlyMap<string, Price>;
 
 export async function loadPrices(): Promise<Prices> {
-  const rows = unwrap(await supabase.from('latest_prices').select('pub_id, pence, noted_at'));
+  const rows = unwrap(
+    await supabase
+      .from('average_prices')
+      .select('pub_id, pence, price_count, latest_pence, noted_at'),
+  );
   return new Map(
-    rows?.map(({ pub_id, pence, noted_at }) => [pub_id, { pence, notedAt: new Date(noted_at) }]),
+    rows?.map(({ pub_id, pence, price_count, latest_pence, noted_at }) => [
+      pub_id,
+      { pence, count: price_count, latestPence: latest_pence, notedAt: new Date(noted_at) },
+    ]),
   );
 }
 
