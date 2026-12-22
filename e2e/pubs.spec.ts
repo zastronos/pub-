@@ -33,6 +33,19 @@ test('a member can find a pub in the list and open its page', async ({ friend })
   await expect(ann.getByRole('heading', { name: 'Pubs' })).toBeVisible();
 });
 
+test('a member can keep favourites, which are still there next time', async ({ friend }) => {
+  const ann = await friend('Ann');
+  await ann.goto('./#/pub/king-lud');
+  await ann.getByRole('button', { name: 'Favourite' }).click();
+  await ann.goto('./#/favourites');
+  await ann.reload();
+  const rows = ann.getByRole('main').getByRole('listitem');
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText('King Lud');
+  const { violations } = await new AxeBuilder({ page: ann }).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('a member can find a pub on the map', async ({ friend }) => {
   const ann = await friend('Ann');
   await plainMap(ann);
