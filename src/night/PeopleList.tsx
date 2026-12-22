@@ -13,7 +13,7 @@ interface Props {
 /** Everyone on the night, and the pub each one is in if they have checked in. */
 export function PeopleList({ people, me, pubs, checkIns }: Props) {
   const pubOf = ({ id }: Person) => {
-    const pubId = checkIns.find(({ personId }) => personId === id)?.pubId;
+    const pubId = checkIns.find((checkIn) => checkIn.id === id)?.pubId;
     return pubs.find((pub) => pub.id === pubId);
   };
   return (

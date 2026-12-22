@@ -9,12 +9,13 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 
 /** Stands in for the server's check-ins. */
 let checkIns: CheckIn[];
 
-const ann = (pubId: string): CheckIn => ({ personId: 'ann', name: 'Ann', isMe: true, pubId });
-const bob = (pubId: string): CheckIn => ({ personId: 'bob', name: 'Bob', isMe: false, pubId });
+const ann = (pubId: string): CheckIn => ({ id: 'ann', name: 'Ann', isMe: true, pubId });
+const bob = (pubId: string): CheckIn => ({ id: 'bob', name: 'Bob', isMe: false, pubId });
 
 beforeEach(() => {
   checkIns = [];

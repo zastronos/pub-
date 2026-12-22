@@ -1,0 +1,48 @@
+.vote-options {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vote-option {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--ground);
+  font-weight: 400;
+  text-align: left;
+}
+
+.vote-option[aria-pressed='true'] {
+  background: var(--lager);
+}
+
+.vote-option[aria-pressed='true'] .quiet {
+  color: inherit;
+}
+
+.vote-count {
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.winner {
+  display: grid;
+  gap: 2px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--lager);
+  text-decoration: none;
+}
+
+.winner strong {
+  font-size: 28px;
+  line-height: 1.1;
+}

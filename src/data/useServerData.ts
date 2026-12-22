@@ -10,7 +10,10 @@ export interface ServerData<Data> {
 }
 
 /** Keeps something from the server up to date while the app is on screen. */
-export function useServerData<Data>(load: () => Promise<Data>): ServerData<Data> {
+export function useServerData<Data>(
+  load: () => Promise<Data>,
+  refreshEvery = REFRESH_EVERY,
+): ServerData<Data> {
   const [data, setData] = useState<Data>();
   const [failed, setFailed] = useState(false);
   const latest = useRef(0);
@@ -33,13 +36,13 @@ export function useServerData<Data>(load: () => Promise<Data>): ServerData<Data>
       if (document.visibilityState === 'visible') void refresh();
     };
     refreshIfVisible();
-    const timer = setInterval(refreshIfVisible, REFRESH_EVERY);
+    const timer = setInterval(refreshIfVisible, refreshEvery);
     document.addEventListener('visibilitychange', refreshIfVisible);
     return () => {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', refreshIfVisible);
     };
-  }, [refresh]);
+  }, [refresh, refreshEvery]);
 
   return { data, failed, refresh };
 }

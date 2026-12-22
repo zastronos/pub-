@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { whoIsHere } from './whoIsHere';
 
 const at = (pubId: string, ...names: string[]) =>
-  names.map((name) => ({ personId: name, name, isMe: name === 'Ann', pubId }));
+  names.map((name) => ({ id: name, name, isMe: name === 'Ann', pubId }));
 
 it.each([
   [[], null],

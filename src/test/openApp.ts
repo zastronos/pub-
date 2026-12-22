@@ -9,9 +9,10 @@ import { loadCheckIns } from '../data/checkIns';
 import { loadNotes } from '../data/notes';
 import { loadPrices } from '../data/prices';
 import { loadPubs } from '../data/pubs';
+import { loadVote } from '../data/votes';
 import { pub } from './pubs';
 
-/** The database calls. A test file that uses this has to `vi.mock` it, `data/checkIns`, `data/notes`, `data/prices` and `data/pubs`. */
+/** The database calls. A test file that uses this has to `vi.mock` it, `data/checkIns`, `data/notes`, `data/prices`, `data/pubs` and `data/votes`. */
 export const server = vi.mocked(membership);
 
 // Everything works unless a test says otherwise.
@@ -24,6 +25,7 @@ beforeEach(() => {
   ]);
   vi.mocked(loadCheckIns).mockResolvedValue([]);
   vi.mocked(loadNotes).mockResolvedValue(new Map());
+  vi.mocked(loadVote).mockResolvedValue(null);
   vi.mocked(loadPrices).mockResolvedValue(new Map());
   server.joinNight.mockResolvedValue('joined');
   for (const change of ['startNight', 'leaveNight', 'rename', 'deleteAccount', 'markUsed'] as const)
@@ -36,11 +38,15 @@ const night = {
   code: 'start2',
   endsAt: new Date('2026-12-22T06:00:00Z'),
   isMine: true,
+  isMyCall: true,
   people: [bob, ann],
 };
 
 export const onANight: Membership = { me: ann, night };
-export const onSomeoneElsesNight: Membership = { me: ann, night: { ...night, isMine: false } };
+export const onSomeoneElsesNight: Membership = {
+  me: ann,
+  night: { ...night, isMine: false, isMyCall: false },
+};
 export const noNight: Membership = { me: ann, night: null };
 
 /** Opens the app as whoever the server says, or null for someone who has not joined. */

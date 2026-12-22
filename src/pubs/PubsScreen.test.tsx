@@ -9,6 +9,7 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 vi.mock('./PubMap', () => ({ default: () => <p>The map</p> }));
 
 describe('the pubs', () => {

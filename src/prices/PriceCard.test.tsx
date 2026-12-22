@@ -9,6 +9,7 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 
 /** Stands in for the server's prices. */
 let prices: Map<string, { pence: number; notedAt: Date }>;

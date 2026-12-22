@@ -30,8 +30,8 @@ it('names everyone who is checked in, and leaves out anyone who has just left', 
     ],
   };
   expect(await loadCheckIns()).toEqual([
-    { personId: 'ann', name: 'Ann', isMe: true, pubId: 'king-lud' },
-    { personId: 'bob', name: 'Bob', isMe: false, pubId: 'bar-6' },
+    { id: 'ann', name: 'Ann', isMe: true, pubId: 'king-lud' },
+    { id: 'bob', name: 'Bob', isMe: false, pubId: 'bar-6' },
   ]);
 });
 

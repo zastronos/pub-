@@ -75,6 +75,7 @@ describe('loadMembership', () => {
       code: 'start2',
       endsAt: new Date('2026-12-22T06:00:00Z'),
       isMine: false,
+      isMyCall: false,
       people: [
         { id: 'bob', name: 'Bob' },
         { id: 'ann', name: 'Ann' },
