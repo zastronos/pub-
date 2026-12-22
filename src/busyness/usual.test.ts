@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Average } from '../data/notes';
+import { note } from '../test/notes';
 import { levelName } from './busyness';
 import { busyLine, slotAt, usualAt, usualNow } from './usual';
 
@@ -57,10 +58,10 @@ describe('the guide', () => {
 
 describe('busyLine', () => {
   const usual = { level: 2, isAverage: false } as const;
-  const note = { level: 0, source: 'there', notedAt: new Date(), authorId: null } as const;
 
   it('goes by a note before what is usual', () => {
-    expect(busyLine(note, usual)).toBe('Dead, just now');
+    expect(busyLine(note({ level: 0 }), usual)).toBe('Dead, just now');
+    expect(busyLine(note({ people: 3 }), usual)).toBe('Busy (3 people), just now');
     expect(busyLine(undefined, usual)).toBe('Usually busy');
     expect(busyLine(undefined, undefined)).toBe('');
   });

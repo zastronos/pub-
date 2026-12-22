@@ -6,25 +6,38 @@ export type Level = 0 | 1 | 2 | 3;
 /** How someone knows: they were there, they phoned the pub, or they heard. */
 export type Source = 'there' | 'phoned' | 'heard';
 
+/** How busy a pub is now, going by the last three hours. */
 export interface Note {
+  /** The average, where newer notes count for more. */
   level: Level;
+  /** How many people the average is from. */
+  people: number;
+  /** The rest is about the newest note. */
+  latestLevel: Level;
   source: Source;
   notedAt: Date;
   /** Null unless this person wrote it, or someone on their night did. */
   authorId: string | null;
 }
 
-/** The newest note from the last three hours for each pub that has one, by the pub's ID. */
+/** Only the pubs that someone has said something about, by the pub's ID. */
 export type Notes = ReadonlyMap<string, Note>;
 
 export async function loadNotes(): Promise<Notes> {
   const rows = unwrap(
-    await supabase.from('latest_notes').select('pub_id, level, source, noted_at, author_id'),
+    await supabase
+      .from('busy_now')
+      .select('pub_id, level, people, latest_level, source, noted_at, author_id'),
   );
   return new Map(
-    rows?.map(({ pub_id, level, source, noted_at, author_id }) => [
+    rows?.map(({ pub_id, latest_level, noted_at, author_id, ...rest }) => [
       pub_id,
-      { level, source, notedAt: new Date(noted_at), authorId: author_id },
+      {
+        ...rest,
+        latestLevel: latest_level,
+        notedAt: new Date(noted_at),
+        authorId: author_id,
+      },
     ]),
   );
 }

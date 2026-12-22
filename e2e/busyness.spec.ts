@@ -43,3 +43,25 @@ test('the busiest pub comes first when asked', async ({ friend }) => {
   const list = await new AxeBuilder({ page: ann }).analyze();
   expect(list.violations).toEqual([]);
 });
+
+test('what friends say is averaged, and each of them counts once', async ({ friend }, {
+  project,
+}) => {
+  const id = project.name === 'chromium' ? 'rosss' : 'ravens-cliff';
+  const ann = await friend('Ann');
+  const bob = await friend('Bob');
+  await ann.goto(`./#/pub/${id}`);
+  await ann.getByRole('button', { name: 'Dead' }).click();
+  await expect(ann.getByText('Saved dead.')).toBeVisible();
+  await ann.getByRole('button', { name: 'Rammed' }).click();
+  await expect(ann.getByText('Saved rammed.')).toBeVisible();
+
+  await bob.goto(`./#/pub/${id}`);
+  await bob.getByRole('button', { name: 'Quiet' }).click();
+  await expect(bob.getByText(/The average of what 2 people said\. Newest: quiet/)).toBeVisible();
+  await expect(bob.locator('.latest-note strong')).toHaveText('Busy');
+
+  await bob.getByRole('button', { name: 'Undo' }).click();
+  await expect(bob.locator('.latest-note strong')).toHaveText('Rammed');
+  await expect(bob.getByText('from Ann (there at the time)')).toBeVisible();
+});

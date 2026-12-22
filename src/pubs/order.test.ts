@@ -35,6 +35,8 @@ describe('busiestFirst', () => {
         id,
         {
           level,
+          people: 1,
+          latestLevel: level,
           source: 'there',
           notedAt: new Date(now.getTime() - minutes * 60_000),
           authorId: null,

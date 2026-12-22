@@ -6,15 +6,17 @@ vi.mock('./supabase', () => ({ supabase: { from: () => ({ select }), rpc } }));
 
 beforeEach(() => vi.resetAllMocks());
 
-it('loads the latest note for each pub', async () => {
-  const note = { pub_id: 'bar-6', level: 2, source: 'there', author_id: 'ann' };
+it('loads how busy each pub is', async () => {
+  const note = { pub_id: 'bar-6', level: 2, people: 3, source: 'there' };
   select.mockResolvedValue({
-    data: [{ ...note, noted_at: '2026-12-21T21:00:00+00:00' }],
+    data: [{ ...note, latest_level: 1, noted_at: '2026-12-21T21:00:00+00:00', author_id: 'ann' }],
     error: null,
   });
   const notedAt = new Date('2026-12-21T21:00:00Z');
   expect(await loadNotes()).toEqual(
-    new Map([['bar-6', { level: 2, source: 'there', notedAt, authorId: 'ann' }]]),
+    new Map([
+      ['bar-6', { level: 2, people: 3, latestLevel: 1, source: 'there', notedAt, authorId: 'ann' }],
+    ]),
   );
 });
 
