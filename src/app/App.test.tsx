@@ -9,6 +9,7 @@ import { App } from './App';
 vi.mock('../data/membership');
 vi.mock('../data/amenities');
 vi.mock('../data/checkIns');
+vi.mock('../data/favourites');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');

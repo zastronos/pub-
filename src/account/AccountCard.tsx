@@ -5,6 +5,7 @@ import { Problem } from '../ui/Problem';
 import { Refusal, useAction } from '../ui/useAction';
 import { forgetFavourites } from '../favourites/useFavourites';
 import { NameField } from './NameField';
+import { NewSignInCode } from './NewSignInCode';
 
 interface Props {
   me: Person;
@@ -34,6 +35,7 @@ export function AccountCard({ me, onChange }: Props) {
           Save
         </button>
       </form>
+      <NewSignInCode />
       <ConfirmButton
         label="Delete my account"
         warning="Your name and everything saved about you is deleted straight away. This cannot be undone."

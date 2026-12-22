@@ -5,8 +5,10 @@ import {
   joinNight,
   leaveNight,
   loadMembership,
+  makeSignInCode,
   markUsed,
   rename,
+  signInWithCode,
   startFirstNight,
   startNight,
 } from './membership';
@@ -148,5 +150,21 @@ describe('changes', () => {
   it('forgets the sign-in once the account is deleted', async () => {
     await deleteAccount();
     expect(server.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+});
+
+describe('sign-in codes', () => {
+  it('are made by the server', async () => {
+    server.rpc.mockResolvedValue(ok('ann#2212-K7QM9X'));
+    expect(await makeSignInCode()).toBe('ann#2212-K7QM9X');
+    expect(server.rpc).toHaveBeenCalledWith('make_sign_in_code');
+  });
+
+  it('sign in a phone that nobody has used', async () => {
+    server.auth.getUser.mockResolvedValue(failed(new Error('no session')));
+    server.rpc.mockResolvedValue(ok('signed_in'));
+    expect(await signInWithCode('ann#2212-K7QM9X')).toBe('signed_in');
+    expect(server.auth.signInAnonymously).toHaveBeenCalledOnce();
+    expect(server.rpc).toHaveBeenCalledWith('sign_in_with_code', { code: 'ann#2212-K7QM9X' });
   });
 });

@@ -53,6 +53,13 @@ export interface Database {
         Args: { name: string };
         Returns: 'started' | 'name_needed' | 'too_many_starts' | 'too_many_nights';
       };
+      make_sign_in_code: NoArgs<string>;
+      sign_in_with_code: {
+        Args: { code: string };
+        Returns: 'signed_in' | 'not_a_code' | 'wrong_code' | 'too_many_tries';
+      };
+      my_favourites: NoArgs<string[] | null>;
+      save_favourites: { Args: { pub_ids: string[] }; Returns: undefined };
       leave_night: NoArgs<undefined>;
       rename_me: { Args: { name: string }; Returns: undefined };
       mark_used: NoArgs<undefined>;

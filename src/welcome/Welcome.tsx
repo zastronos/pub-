@@ -7,14 +7,15 @@ import { InstallGuide } from './InstallGuide';
 interface Props {
   code: string | null;
   onJoined: () => Promise<void>;
+  onSignedIn: () => Promise<void>;
 }
 
 /** For someone who has not joined on this phone yet. */
-export function Welcome({ code, onJoined }: Props) {
+export function Welcome({ code, onJoined, onSignedIn }: Props) {
   const [stayInBrowser, setStayInBrowser] = useState(false);
 
   if (isInstalled() || stayInBrowser) {
-    return <GetIn code={code} onJoined={onJoined} />;
+    return <GetIn code={code} onJoined={onJoined} onSignedIn={onSignedIn} />;
   }
   return (
     <>

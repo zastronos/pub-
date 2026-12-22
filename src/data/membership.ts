@@ -80,6 +80,19 @@ export async function startFirstNight(name: string): Promise<StartResult> {
   return unwrap(await supabase.rpc('start_first_night', { name })) as StartResult;
 }
 
+/** Makes a code that gets this person back into their account. It replaces any they had before. */
+export async function makeSignInCode(): Promise<string> {
+  return unwrap(await supabase.rpc('make_sign_in_code')) as string;
+}
+
+export type SignInResult = 'signed_in' | 'not_a_code' | 'wrong_code' | 'too_many_tries';
+
+/** Moves the account with this code onto this phone, which signs it out on the old one. */
+export async function signInWithCode(code: string): Promise<SignInResult> {
+  await ensureSignedIn();
+  return unwrap(await supabase.rpc('sign_in_with_code', { code })) as SignInResult;
+}
+
 export async function leaveNight() {
   unwrap(await supabase.rpc('leave_night'));
 }

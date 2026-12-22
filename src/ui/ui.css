@@ -51,7 +51,8 @@ button.on-ground {
   border-top: 1px solid var(--line);
 }
 
-.code {
+.code,
+.sign-in-code {
   padding: 14px;
   border-radius: 16px;
   background: var(--lager);
@@ -60,6 +61,12 @@ button.on-ground {
   letter-spacing: 0.14em;
   text-align: center;
   user-select: all;
+}
+
+.sign-in-code {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
 }
 
 .people {

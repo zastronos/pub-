@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { SignInCodeNotice } from '../account/SignInCodeNotice';
+import { useNewSignInCode } from '../account/useNewSignInCode';
 import type { Membership } from '../data/membership';
 import { NightScreen } from '../night/NightScreen';
 import { PubScreen } from '../pubs/PubScreen';
@@ -7,8 +9,10 @@ import { ListScreen, MapScreen } from '../pubs/PubsScreen';
 import { links, readRoute, type Route } from './route';
 import { Header } from '../ui/Header';
 import { Offline } from '../ui/Offline';
+import { Tabs } from '../ui/Tabs';
 import { useHash } from './useHash';
 import { useMembership } from '../data/useMembership';
+import { useCopiedFavourites } from '../favourites/useCopiedFavourites';
 import { usePubFacts } from '../data/usePubFacts';
 import { usePubs } from '../data/usePubs';
 import { Welcome } from '../welcome/Welcome';
@@ -17,6 +21,7 @@ export function App() {
   const { membership, failed, refresh } = useMembership();
   const [hash, replaceHash] = useHash();
   const route = readRoute(hash);
+  const { newCode, makeNewCode, clearNewCode } = useNewSignInCode();
 
   const onJoined = async () => {
     replaceHash(links.night);
@@ -24,14 +29,17 @@ export function App() {
   };
 
   if (!membership) {
-    const code = route.screen === 'night' ? route.code : null;
     return (
-      <main className="screen">
-        <Header title="Wishaw pubs">Pick a pub with your friends.</Header>
-        {membership === null ? <Welcome key={code} code={code} onJoined={onJoined} /> : null}
-        {membership === undefined && failed ? <Offline onRetry={refresh} /> : null}
-        {membership === undefined && !failed ? <p role="status">Loading…</p> : null}
-      </main>
+      <Visitor
+        code={route.screen === 'night' ? route.code : null}
+        state={membership === null ? 'new' : failed ? 'offline' : 'loading'}
+        onRetry={refresh}
+        onJoined={() => makeNewCode().then(onJoined)}
+        onSignedIn={() => {
+          clearNewCode();
+          return refresh();
+        }}
+      />
     );
   }
   return (
@@ -42,6 +50,7 @@ export function App() {
             No connection. This may be out of date.
           </p>
         ) : null}
+        {newCode ? <SignInCodeNotice code={newCode} onDone={clearNewCode} /> : null}
         <MemberScreen
           route={route}
           membership={membership}
@@ -49,15 +58,30 @@ export function App() {
           onChange={refresh}
         />
       </main>
-      <nav className="tabs" aria-label="Main">
-        <a href={links.pubs} aria-current={route.screen === 'night' ? undefined : 'page'}>
-          Pubs
-        </a>
-        <a href={links.night} aria-current={route.screen === 'night' ? 'page' : undefined}>
-          Tonight
-        </a>
-      </nav>
+      <Tabs onNight={route.screen === 'night'} />
     </>
+  );
+}
+
+interface VisitorProps {
+  code: string | null;
+  state: 'new' | 'offline' | 'loading';
+  onRetry: () => Promise<void>;
+  onJoined: () => Promise<void>;
+  onSignedIn: () => Promise<void>;
+}
+
+/** What to show until the app knows whose phone this is. */
+function Visitor({ code, state, onRetry, onJoined, onSignedIn }: VisitorProps) {
+  return (
+    <main className="screen">
+      <Header title="Wishaw pubs">Pick a pub with your friends.</Header>
+      {state === 'new' ? (
+        <Welcome key={code} code={code} onJoined={onJoined} onSignedIn={onSignedIn} />
+      ) : null}
+      {state === 'offline' ? <Offline onRetry={onRetry} /> : null}
+      {state === 'loading' ? <p role="status">Loading…</p> : null}
+    </main>
   );
 }
 
@@ -71,6 +95,7 @@ interface MemberProps {
 function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
   const { pubs, failed, retry } = usePubs();
   const facts = usePubFacts();
+  useCopiedFavourites(membership.me.id);
   // Kept here so that it stays the same after a look at one of the pubs.
   const [order, setOrder] = useState<Order>('name');
 
