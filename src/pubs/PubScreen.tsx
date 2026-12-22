@@ -3,6 +3,7 @@ import type { Pub } from '../data/pubs';
 import type { PubFacts } from '../data/usePubFacts';
 import { mapsLink } from './places';
 import { links } from '../app/route';
+import { AmenitiesCard } from '../amenities/AmenitiesCard';
 import { CheckInCard } from '../checkIns/CheckInCard';
 import { BusyCard } from '../busyness/BusyCard';
 import { FavouriteButton } from '../favourites/FavouriteButton';
@@ -33,6 +34,7 @@ export function PubScreen({ pub, facts, membership }: Props) {
             notes={facts.notes}
             membership={membership}
           />
+          <AmenitiesCard key={`amenities-${pub.id}`} pubId={pub.id} amenities={facts.amenities} />
           <CheckInCard
             key={`here-${pub.id}`}
             pubId={pub.id}

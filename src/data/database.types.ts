@@ -6,6 +6,12 @@ export interface Database {
       nights: ReadOnly<{ id: string; code: string; maker_id: string | null; ends_at: string }>;
       night_members: ReadOnly<{ person_id: string; night_id: string; joined_at: string }>;
       check_ins: ReadOnly<{ person_id: string; night_id: string; pub_id: string; ends_at: string }>;
+      amenities: ReadOnly<{
+        pub_id: string;
+        name: string;
+        is_special: boolean;
+        added_at: string;
+      }>;
       votes: ReadOnly<{ night_id: string; winner_id: string | null; ends_at: string }>;
       vote_options: ReadOnly<{ night_id: string; pub_id: string; added_at: string }>;
       ballots: ReadOnly<{ person_id: string; night_id: string; pub_id: string }>;
@@ -47,6 +53,11 @@ export interface Database {
       rename_me: { Args: { name: string }; Returns: undefined };
       mark_used: NoArgs<undefined>;
       delete_account: NoArgs<undefined>;
+      add_amenity: {
+        Args: { pub_id: string; name: string; is_special: boolean };
+        Returns: boolean;
+      };
+      remove_amenity: { Args: { pub_id: string; name: string }; Returns: boolean };
       add_price: { Args: { pub_id: string; pence: number }; Returns: string };
       add_note: { Args: { pub_id: string; level: number; source: string }; Returns: string };
       undo_note: { Args: { note_id: string }; Returns: boolean };
