@@ -6,11 +6,17 @@ vi.mock('./supabase', () => ({ supabase: { from: () => ({ select }), rpc } }));
 
 beforeEach(() => vi.resetAllMocks());
 
-it('loads the latest price for each pub', async () => {
-  const rows = [{ pub_id: 'bar-6', pence: 420, noted_at: '2026-12-20T21:00:00+00:00' }];
+it('loads the price for each pub', async () => {
+  const price = { pub_id: 'bar-6', pence: 420, price_count: 2, latest_pence: 430 };
+  const rows = [{ ...price, noted_at: '2026-12-20T21:00:00+00:00' }];
   select.mockResolvedValue({ data: rows, error: null });
   expect(await loadPrices()).toEqual(
-    new Map([['bar-6', { pence: 420, notedAt: new Date('2026-12-20T21:00:00Z') }]]),
+    new Map([
+      [
+        'bar-6',
+        { pence: 420, count: 2, latestPence: 430, notedAt: new Date('2026-12-20T21:00:00Z') },
+      ],
+    ]),
   );
 });
 
