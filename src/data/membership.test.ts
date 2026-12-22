@@ -123,9 +123,16 @@ describe('startFirstNight', () => {
   });
 });
 
+describe('startNight', () => {
+  it('says whether there was room for another night', async () => {
+    server.rpc.mockResolvedValueOnce(ok('start2')).mockResolvedValueOnce(ok(null));
+    expect(await startNight()).toBe('started');
+    expect(await startNight()).toBe('too_many_nights');
+  });
+});
+
 describe('changes', () => {
   it.each([
-    ['start_night', startNight, []],
     ['leave_night', leaveNight, []],
     ['mark_used', markUsed, []],
     ['rename_me', () => rename('Annie'), [{ name: 'Annie' }]],

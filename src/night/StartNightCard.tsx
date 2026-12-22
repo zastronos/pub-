@@ -14,13 +14,9 @@ export function StartNightCard({ name, onStarted }: Props) {
 
   const start = () =>
     run(async () => {
-      if (name === undefined) {
-        await startNight();
-      } else {
-        if (!name.trim()) throw new Refusal(REFUSALS.name_needed);
-        const result = await startFirstNight(name.trim());
-        if (result !== 'started') throw new Refusal(REFUSALS[result]);
-      }
+      if (name?.trim() === '') throw new Refusal(REFUSALS.name_needed);
+      const result = await (name === undefined ? startNight() : startFirstNight(name.trim()));
+      if (result !== 'started') throw new Refusal(REFUSALS[result]);
       await onStarted();
     });
 

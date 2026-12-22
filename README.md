@@ -13,7 +13,7 @@ npm run dev
 
 `npm run dev` starts the local database and points the app at it, so nothing you do while building touches the live one. The first start takes a few minutes. `npx supabase stop` shuts it down.
 
-To get in, tap **Carry on in the browser instead**, enter a name and tap **Start a night**. No invite code is needed. At most 30 new people a day can get in that way, because the app's address is public. Anyone else needs a friend's invite code.
+To get in, tap **Carry on in the browser instead**, enter a name and tap **Start a night**. No invite code is needed. At most 30 new people a day can get in that way, because the app's address is public. Anyone else needs a friend's invite code. At most 20 nights can be on at once.
 
 ## Check it
 

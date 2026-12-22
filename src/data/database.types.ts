@@ -48,10 +48,10 @@ export interface Database {
         Args: { code: string; name?: string };
         Returns: 'joined' | 'wrong_code' | 'too_many_tries' | 'name_needed';
       };
-      start_night: NoArgs<string>;
+      start_night: NoArgs<string | null>;
       start_first_night: {
         Args: { name: string };
-        Returns: 'started' | 'name_needed' | 'too_many_starts';
+        Returns: 'started' | 'name_needed' | 'too_many_starts' | 'too_many_nights';
       };
       leave_night: NoArgs<undefined>;
       rename_me: { Args: { name: string }; Returns: undefined };
