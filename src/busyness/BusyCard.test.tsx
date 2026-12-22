@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { links } from '../app/route';
 import { addNote, loadAverages, loadNotes, undoNote, type Note } from '../data/notes';
 import { button, noNight, onANight, openApp } from '../test/openApp';
+import { note as makeNote } from '../test/notes';
 
 vi.mock('../data/membership');
 vi.mock('../data/amenities');
@@ -16,13 +17,8 @@ vi.mock('../data/votes');
 /** Stands in for the server's notes. */
 let notes: Map<string, Note>;
 
-const note = (details: Partial<Note> = {}, minutesAgo = 0): Note => ({
-  level: 2,
-  source: 'there',
-  notedAt: new Date(Date.now() - minutesAgo * 60_000),
-  authorId: null,
-  ...details,
-});
+const note = (details: Partial<Note> = {}, minutesAgo = 0) =>
+  makeNote({ notedAt: new Date(Date.now() - minutesAgo * 60_000), ...details });
 
 beforeEach(() => {
   notes = new Map();
@@ -75,6 +71,15 @@ describe('how busy a pub is', () => {
     notes.set('bar-6', note({ source: 'heard' }, 125));
     await openBar6();
     expect(screen.getByText('2 hr ago, from someone (second-hand)')).toBeVisible();
+  });
+
+  it('is an average when more than one person has said', async () => {
+    notes.set('bar-6', note({ people: 3, latestLevel: 3, authorId: 'bob' }, 5));
+    await openBar6();
+    expect(screen.getByText('Busy', { selector: 'strong' })).toBeVisible();
+    expect(screen.getByText(/The average of what 3 people said/)).toHaveTextContent(
+      'Newest: rammed, 5 min ago, from Bob (there at the time).',
+    );
   });
 
   it('says when it cannot load', async () => {

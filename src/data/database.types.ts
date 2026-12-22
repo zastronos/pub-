@@ -38,10 +38,12 @@ export interface Database {
         };
         Relationships: [];
       };
-      latest_notes: {
+      busy_now: {
         Row: {
           pub_id: string;
           level: 0 | 1 | 2 | 3;
+          people: number;
+          latest_level: 0 | 1 | 2 | 3;
           source: 'there' | 'phoned' | 'heard';
           noted_at: string;
           author_id: string | null;

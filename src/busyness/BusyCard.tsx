@@ -26,7 +26,7 @@ export function BusyCard({ pubId, notes, averages, membership }: Props) {
       {data ? (
         <>
           {note ? (
-            <LatestNote note={note} membership={membership} />
+            <BusyNow note={note} membership={membership} />
           ) : (
             <UsualNow usual={usualNow(pubId, averages)} />
           )}
@@ -40,20 +40,23 @@ export function BusyCard({ pubId, notes, averages, membership }: Props) {
   );
 }
 
-interface LatestProps {
+interface NowProps {
   note: Note;
   membership: Membership;
 }
 
-function LatestNote({ note, membership }: LatestProps) {
+function BusyNow({ note, membership }: NowProps) {
   const meaning = SOURCES.find(({ source }) => source === note.source)?.meaning;
+  const newest = `${noteAge(note)}, from ${authorName(note, membership)} (${meaning})`;
   return (
     <div className="latest-note">
       <Glass level={note.level} look={isFresh(note) ? 'now' : 'old'} />
       <p>
         <strong>{levelName(note.level)}</strong>
         <span className="quiet">
-          {noteAge(note)}, from {authorName(note, membership)} ({meaning})
+          {note.people === 1
+            ? newest
+            : `The average of what ${note.people} people said. Newest: ${levelName(note.latestLevel).toLowerCase()}, ${newest}.`}
         </span>
       </p>
     </div>

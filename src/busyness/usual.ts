@@ -48,6 +48,9 @@ export function usualNow(pubId: string, averages?: Average[], now = new Date()) 
 
 /** How busy a pub is in a few words. What someone has said always beats what is usual. */
 export function busyLine(note: Note | undefined, usual: Usual | undefined): string {
-  if (note) return `${levelName(note.level)}, ${noteAge(note)}`;
+  if (note) {
+    const people = note.people > 1 ? ` (${note.people} people)` : '';
+    return `${levelName(note.level)}${people}, ${noteAge(note)}`;
+  }
   return usual ? `Usually ${levelName(usual.level).toLowerCase()}` : '';
 }

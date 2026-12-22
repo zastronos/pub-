@@ -14,7 +14,8 @@ it('suggests the four cheapest pubs, with the busiest first when prices match', 
     ['b', price(390)],
     ['c', price(500)],
   ]);
-  const notes = new Map([['e', { level: 2, source: 'there', notedAt, authorId: null } as const]]);
+  const note = { level: 2, people: 1, latestLevel: 2, source: 'there', notedAt } as const;
+  const notes = new Map([['e', { ...note, authorId: null }]]);
   expect(suggestions(pubs, prices, notes).map(({ id }) => id)).toEqual(['b', 'e', 'a', 'd']);
 });
 

@@ -1,14 +1,10 @@
 import { expect, it } from 'vitest';
-import type { Note } from '../data/notes';
+import { note } from '../test/notes';
 import { isFresh, levelName, noteAge } from './busyness';
 
 const now = new Date('2026-12-21T21:00:00Z');
-const note = (secondsAgo: number): Note => ({
-  level: 2,
-  source: 'there',
-  notedAt: new Date(now.getTime() - secondsAgo * 1000),
-  authorId: null,
-});
+const noteFrom = (secondsAgo: number) =>
+  note({ notedAt: new Date(now.getTime() - secondsAgo * 1000) });
 
 it.each([
   // A phone with its clock a little slow.
@@ -19,8 +15,8 @@ it.each([
   [3600, '1 hr ago', false],
   [7200, '2 hr ago', false],
 ])('calls a note from %i seconds ago "%s"', (seconds, age, fresh) => {
-  expect(noteAge(note(seconds), now)).toBe(age);
-  expect(isFresh(note(seconds), now)).toBe(fresh);
+  expect(noteAge(noteFrom(seconds), now)).toBe(age);
+  expect(isFresh(noteFrom(seconds), now)).toBe(fresh);
 });
 
 it('names the levels from dead to rammed', () => {
