@@ -1,0 +1,19 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.special {
+  background: var(--special);
+  color: var(--card);
+}
+
+.special-text {
+  color: var(--special);
+  font-weight: 700;
+}
+
+.best .special-text {
+  color: #4a1fb8;
+}

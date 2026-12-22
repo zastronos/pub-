@@ -12,6 +12,7 @@ import {
 } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/amenities');
 vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');

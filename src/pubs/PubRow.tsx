@@ -4,6 +4,7 @@ import type { PubFacts } from '../data/usePubFacts';
 import type { Note } from '../data/notes';
 import type { Pub } from '../data/pubs';
 import { links } from '../app/route';
+import { AmenityLine } from '../amenities/AmenityLine';
 import { isFresh, levelName, noteAge } from '../busyness/busyness';
 import { Glass } from '../busyness/Glass';
 import { whoIsHere } from '../checkIns/whoIsHere';
@@ -38,7 +39,10 @@ export function PubRow({ pub, facts, badge }: Props) {
           ) : null}
         </strong>
         {note ? <NoteLine note={note} /> : null}
-        <span className="quiet">{pub.area}</span>
+        <span className="quiet">
+          {pub.area}
+          <AmenityLine amenities={facts.amenities.data?.get(pub.id) ?? []} />
+        </span>
         {here ? <span className="here">{here}</span> : null}
       </span>
       {prices ? <PriceTag price={prices.get(pub.id)} /> : null}

@@ -19,5 +19,6 @@ const notLoaded = { data: undefined, failed: false, refresh: () => Promise.resol
 export const noFacts: PubFacts = {
   prices: notLoaded,
   notes: notLoaded,
+  amenities: notLoaded,
   checkIns: notLoaded,
 };

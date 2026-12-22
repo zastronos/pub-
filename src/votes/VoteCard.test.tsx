@@ -8,6 +8,7 @@ import type { Vote } from '../data/votes';
 import { button, findHeading, onANight, onSomeoneElsesNight, openApp } from '../test/openApp';
 
 vi.mock('../data/membership');
+vi.mock('../data/amenities');
 vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');

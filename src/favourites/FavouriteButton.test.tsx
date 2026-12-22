@@ -5,6 +5,7 @@ import { button, noNight, openApp } from '../test/openApp';
 import { STORAGE_KEY } from './constants';
 
 vi.mock('../data/membership');
+vi.mock('../data/amenities');
 vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
