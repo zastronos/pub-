@@ -1,26 +1,36 @@
 import './busyness.css';
 import type { Membership } from '../data/membership';
-import type { Note, Notes } from '../data/notes';
+import type { Average, Note, Notes } from '../data/notes';
 import type { ServerData } from '../data/useServerData';
 import { isFresh, levelName, noteAge } from './busyness';
 import { SOURCES } from './constants';
 import { Glass } from './Glass';
 import { NoteForm } from './NoteForm';
+import { usualNow, type Usual } from './usual';
+import { UsualWeek } from './UsualWeek';
 
 interface Props {
   pubId: string;
   notes: ServerData<Notes>;
+  averages: Average[] | undefined;
   membership: Membership;
 }
 
 /** How busy one pub is, with a way to say so. */
-export function BusyCard({ pubId, notes: { data, failed, refresh }, membership }: Props) {
+export function BusyCard({ pubId, notes, averages, membership }: Props) {
+  const { data, failed, refresh } = notes;
+  const note = data?.get(pubId);
   return (
     <section className="card" aria-labelledby="busy-title">
       <h2 id="busy-title">How busy is it?</h2>
       {data ? (
         <>
-          <LatestNote note={data.get(pubId)} membership={membership} />
+          {note ? (
+            <LatestNote note={note} membership={membership} />
+          ) : (
+            <UsualNow usual={usualNow(pubId, averages)} />
+          )}
+          <UsualWeek pubId={pubId} averages={averages} />
           <NoteForm pubId={pubId} onChange={refresh} />
         </>
       ) : (
@@ -31,16 +41,15 @@ export function BusyCard({ pubId, notes: { data, failed, refresh }, membership }
 }
 
 interface LatestProps {
-  note: Note | undefined;
+  note: Note;
   membership: Membership;
 }
 
 function LatestNote({ note, membership }: LatestProps) {
-  if (!note) return <p className="quiet">Nobody has said in the last 3 hours.</p>;
   const meaning = SOURCES.find(({ source }) => source === note.source)?.meaning;
   return (
     <div className="latest-note">
-      <Glass level={note.level} faded={!isFresh(note)} />
+      <Glass level={note.level} look={isFresh(note) ? 'now' : 'old'} />
       <p>
         <strong>{levelName(note.level)}</strong>
         <span className="quiet">
@@ -48,6 +57,27 @@ function LatestNote({ note, membership }: LatestProps) {
         </span>
       </p>
     </div>
+  );
+}
+
+function UsualNow({ usual }: { usual: Usual | undefined }) {
+  return (
+    <>
+      {usual ? (
+        <div className="latest-note">
+          <Glass level={usual.level} look="usual" />
+          <p>
+            <strong>Usually {levelName(usual.level).toLowerCase()}</strong>
+            <span className="quiet">
+              {usual.isAverage
+                ? 'The average of past notes at this time'
+                : 'Our guess for this time'}
+            </span>
+          </p>
+        </div>
+      ) : null}
+      <p className="quiet">Nobody has said in the last 3 hours.</p>
+    </>
   );
 }
 

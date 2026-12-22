@@ -48,6 +48,15 @@ export interface Database {
         };
         Relationships: [];
       };
+      usual_notes: {
+        Row: {
+          pub_id: string;
+          day: number;
+          band: 'day' | 'evening' | 'night' | 'late';
+          level: 0 | 1 | 2 | 3;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
       join_night: {

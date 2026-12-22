@@ -44,13 +44,23 @@ describe('busiestFirst', () => {
     const arranged = busiestFirst(
       pubs,
       notes({ b: [3, 90], c: [2, 30], d: [2, 5], e: [0, 1] }),
+      [],
       now,
     );
     expect(ids(arranged)).toEqual([['d', 'c', 'e', 'b', 'a'], ['d']]);
   });
 
   it('picks out none when nowhere is busy, or nobody has said so lately', () => {
-    expect(ids(busiestFirst(pubs, notes({ b: [1, 5] }), now))[1]).toEqual([]);
-    expect(ids(busiestFirst(pubs, notes({ b: [3, 61] }), now))[1]).toEqual([]);
+    expect(ids(busiestFirst(pubs, notes({ b: [1, 5] }), [], now))[1]).toEqual([]);
+    expect(ids(busiestFirst(pubs, notes({ b: [3, 61] }), [], now))[1]).toEqual([]);
+  });
+
+  it('puts the usual level below every note, and never calls it the busiest', () => {
+    const averages = [
+      { pubId: 'c', day: 1, band: 'night', level: 3 },
+      { pubId: 'd', day: 1, band: 'night', level: 1 },
+    ] as const;
+    const arranged = busiestFirst(pubs, notes({ e: [0, 90] }), [...averages], now);
+    expect(ids(arranged)).toEqual([['e', 'c', 'd', 'a', 'b'], []]);
   });
 });

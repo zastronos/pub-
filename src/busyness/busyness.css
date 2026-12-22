@@ -44,3 +44,32 @@
   padding: 0;
   font-size: 15px;
 }
+
+summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 700;
+}
+
+.usual-week {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: center;
+}
+
+.usual-week th,
+.usual-week td {
+  padding: 6px 4px;
+}
+
+.usual-week tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+
+.usual-week .glass {
+  display: block;
+  width: 18px;
+  height: 24px;
+  margin: 0 auto 2px;
+}

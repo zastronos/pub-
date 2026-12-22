@@ -8,7 +8,7 @@ import type { Membership } from '../data/membership';
 import { loadAmenities } from '../data/amenities';
 import { loadCheckIns } from '../data/checkIns';
 import { loadFavourites } from '../data/favourites';
-import { loadNotes } from '../data/notes';
+import { loadAverages, loadNotes } from '../data/notes';
 import { loadPrices } from '../data/prices';
 import { loadPubs } from '../data/pubs';
 import { loadVote } from '../data/votes';
@@ -32,6 +32,7 @@ beforeEach(() => {
   vi.mocked(loadAmenities).mockResolvedValue(new Map());
   vi.mocked(loadCheckIns).mockResolvedValue([]);
   vi.mocked(loadFavourites).mockResolvedValue([]);
+  vi.mocked(loadAverages).mockResolvedValue([]);
   vi.mocked(loadNotes).mockResolvedValue(new Map());
   vi.mocked(loadVote).mockResolvedValue(null);
   vi.mocked(loadPrices).mockResolvedValue(new Map());

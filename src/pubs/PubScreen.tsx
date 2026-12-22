@@ -32,6 +32,7 @@ export function PubScreen({ pub, facts, membership }: Props) {
             key={`busy-${pub.id}`}
             pubId={pub.id}
             notes={facts.notes}
+            averages={facts.averages.data}
             membership={membership}
           />
           <AmenitiesCard key={`amenities-${pub.id}`} pubId={pub.id} amenities={facts.amenities} />

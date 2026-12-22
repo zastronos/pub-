@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { addNote, loadNotes, undoNote } from './notes';
+import { addNote, loadAverages, loadNotes, undoNote } from './notes';
 
 const { select, rpc } = vi.hoisted(() => ({ select: vi.fn(), rpc: vi.fn() }));
 vi.mock('./supabase', () => ({ supabase: { from: () => ({ select }), rpc } }));
@@ -16,6 +16,12 @@ it('loads the latest note for each pub', async () => {
   expect(await loadNotes()).toEqual(
     new Map([['bar-6', { level: 2, source: 'there', notedAt, authorId: 'ann' }]]),
   );
+});
+
+it('loads the averages', async () => {
+  const average = { day: 5, band: 'night', level: 3 };
+  select.mockResolvedValue({ data: [{ pub_id: 'bar-6', ...average }], error: null });
+  expect(await loadAverages()).toEqual([{ pubId: 'bar-6', ...average }]);
 });
 
 it('adds a note and gives back what undoes it', async () => {

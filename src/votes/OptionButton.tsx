@@ -1,21 +1,20 @@
 import type { Friend } from '../data/friends';
-import type { Note } from '../data/notes';
 import type { Price } from '../data/prices';
 import type { Pub } from '../data/pubs';
-import { levelName, noteAge } from '../busyness/busyness';
 import { PriceTag } from '../prices/PriceTag';
 
 interface Props {
   pub: Pub;
   price: Price | undefined;
-  note: Note | undefined;
+  /** How busy it is, in a few words. */
+  busyness: string;
   voters: Friend[];
   isMine: boolean;
   busy: boolean;
   onVote: () => void;
 }
 
-export function OptionButton({ pub, price, note, voters, isMine, busy, onVote }: Props) {
+export function OptionButton({ pub, price, busyness, voters, isMine, busy, onVote }: Props) {
   const names = voters.map(({ name, isMe }) => (isMe ? 'You' : name)).join(', ');
   return (
     <button
@@ -31,11 +30,7 @@ export function OptionButton({ pub, price, note, voters, isMine, busy, onVote }:
       </span>
       <span className="pub-name">
         <strong>{pub.name}</strong>
-        {note ? (
-          <span className="quiet">
-            {levelName(note.level)}, {noteAge(note)}
-          </span>
-        ) : null}
+        {busyness ? <span className="quiet">{busyness}</span> : null}
         <span className="quiet">{names || 'No votes yet'}</span>
       </span>
       <PriceTag price={price} />

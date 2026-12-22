@@ -24,6 +24,7 @@ export function price(pence: number, details: Partial<Price> = {}): Price {
 const notLoaded = { data: undefined, failed: false, refresh: () => Promise.resolve() };
 export const noFacts: PubFacts = {
   prices: notLoaded,
+  averages: notLoaded,
   notes: notLoaded,
   amenities: notLoaded,
   checkIns: notLoaded,
