@@ -22,6 +22,15 @@ select {
   font: inherit;
 }
 
+/* Browsers draw their own arrow hard against the edge, so this one takes its place. */
+select {
+  appearance: none;
+  padding-right: 48px;
+  background-image: url('./chevron.svg');
+  background-position: right 18px center;
+  background-repeat: no-repeat;
+}
+
 button {
   min-height: 48px;
   padding: 0 18px;
