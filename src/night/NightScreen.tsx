@@ -25,9 +25,7 @@ export function NightScreen({ membership, code, pubs, facts, onJoined, onChange 
   return (
     <>
       <Header title="Tonight">Only people with your link can see this.</Header>
-      {invitedElsewhere || !night ? (
-        <JoinForm key={code} code={code} needsName={false} onJoined={onJoined} />
-      ) : null}
+      {invitedElsewhere || !night ? <JoinForm key={code} code={code} onJoined={onJoined} /> : null}
       {night ? (
         <>
           <VoteCard key={`vote-${night.code}`} night={night} pubs={pubs} facts={facts} />
@@ -41,7 +39,7 @@ export function NightScreen({ membership, code, pubs, facts, onJoined, onChange 
           />
         </>
       ) : (
-        <StartNightCard onChange={onChange} />
+        <StartNightCard onStarted={onChange} />
       )}
       <AccountCard me={me} onChange={onChange} />
     </>
