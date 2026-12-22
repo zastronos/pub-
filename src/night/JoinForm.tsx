@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { NameField } from '../account/NameField';
 import { joinNight } from '../data/membership';
 import { Problem } from '../ui/Problem';
 import { TextField } from '../ui/TextField';
@@ -9,23 +8,22 @@ import { readCode } from './invite';
 
 interface Props {
   code: string | null;
-  /** New people give a name. Members already have one. */
-  needsName: boolean;
+  /** What someone new has typed as their name. Members already have one, so leave it out. */
+  name?: string;
   onJoined: () => Promise<void>;
 }
 
-export function JoinForm({ code, needsName, onJoined }: Props) {
+export function JoinForm({ code, name, onJoined }: Props) {
   const { busy, problem, run } = useAction();
   const [typedCode, setTypedCode] = useState(code?.toUpperCase() ?? '');
-  const [name, setName] = useState('');
 
   function submit(event: FormEvent) {
     event.preventDefault();
     void run(async () => {
       const wanted = readCode(typedCode);
       if (!wanted) throw new Refusal('Codes are 6 letters and numbers. Check it and try again.');
-      if (needsName && !name.trim()) throw new Refusal(REFUSALS.name_needed);
-      const result = await joinNight(wanted, needsName ? name.trim() : undefined);
+      if (name?.trim() === '') throw new Refusal(REFUSALS.name_needed);
+      const result = await joinNight(wanted, name?.trim());
       if (result !== 'joined') throw new Refusal(REFUSALS[result]);
       await onJoined();
     });
@@ -43,7 +41,6 @@ export function JoinForm({ code, needsName, onJoined }: Props) {
         autoCorrect="off"
         spellCheck={false}
       />
-      {needsName ? <NameField value={name} onChange={setName} /> : null}
       <Problem>{problem}</Problem>
       <button type="submit" className="primary" disabled={busy}>
         {busy ? 'Joining…' : 'Join'}

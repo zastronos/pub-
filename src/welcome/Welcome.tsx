@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { JoinForm } from '../night/JoinForm';
 import { CopyButton } from '../ui/CopyButton';
+import { GetIn } from './GetIn';
 import { isInstalled } from './installed';
 import { InstallGuide } from './InstallGuide';
 
@@ -14,7 +14,7 @@ export function Welcome({ code, onJoined }: Props) {
   const [stayInBrowser, setStayInBrowser] = useState(false);
 
   if (isInstalled() || stayInBrowser) {
-    return <JoinForm code={code} needsName onJoined={onJoined} />;
+    return <GetIn code={code} onJoined={onJoined} />;
   }
   return (
     <>

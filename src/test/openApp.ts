@@ -30,6 +30,7 @@ beforeEach(() => {
   vi.mocked(loadVote).mockResolvedValue(null);
   vi.mocked(loadPrices).mockResolvedValue(new Map());
   server.joinNight.mockResolvedValue('joined');
+  server.startFirstNight.mockResolvedValue('started');
   for (const change of ['startNight', 'leaveNight', 'rename', 'deleteAccount', 'markUsed'] as const)
     server[change].mockResolvedValue(undefined);
 });

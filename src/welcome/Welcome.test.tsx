@@ -45,28 +45,56 @@ describe('a new person', () => {
     expect(server.joinNight).toHaveBeenCalledWith('start2', 'Ann');
   });
 
+  it('starts a night with only a name', async () => {
+    setInstalled(true);
+    const user = await openApp(null);
+    await user.type(screen.getByLabelText('Your name'), ' Ann ');
+    server.loadMembership.mockResolvedValue(onANight);
+    await user.click(button('Start a night'));
+
+    expect(await findHeading('Your night')).toBeVisible();
+    expect(server.startFirstNight).toHaveBeenCalledWith('Ann');
+  });
+
+  it('has to give a name to start a night', async () => {
+    setInstalled(true);
+    const user = await openApp(null);
+    await user.click(button('Start a night'));
+    expect(screen.getByText('Enter your name first.')).toBeVisible();
+    expect(server.startFirstNight).not.toHaveBeenCalled();
+  });
+
+  it('is told when too many people have started a night', async () => {
+    setInstalled(true);
+    server.startFirstNight.mockResolvedValue('too_many_starts');
+    const user = await openApp(null);
+    await user.type(screen.getByLabelText('Your name'), 'Ann');
+    await user.click(button('Start a night'));
+    expect(screen.getByText(/Ask a friend for an invite code/)).toBeVisible();
+  });
+
   it('has to give a real code and a name', async () => {
     setInstalled(true);
     const user = await openApp(null);
     await user.click(button('Join'));
-    expect(screen.getByRole('alert')).toHaveTextContent('Codes are 6 letters and numbers');
+    expect(screen.getByText(/Codes are 6 letters and numbers/)).toBeVisible();
 
     await user.type(screen.getByLabelText('Invite code or link'), 'start2');
     await user.click(button('Join'));
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter your name');
+    expect(screen.getByText(/Enter your name/)).toBeVisible();
     expect(server.joinNight).not.toHaveBeenCalled();
   });
 
   it.each([
-    ['wrong_code', 'That code does not work'],
-    ['too_many_tries', 'Try again in an hour'],
+    ['wrong_code', /That code does not work/],
+    ['too_many_tries', /Try again in an hour/],
   ] as const)('is told why the server refused: %s', async (result, message) => {
     setInstalled(true);
     server.joinNight.mockResolvedValue(result);
     const user = await openApp(null, '#start2');
     await user.type(screen.getByLabelText('Your name'), 'Ann');
     await user.click(button('Join'));
-    expect(screen.getByRole('alert')).toHaveTextContent(message);
+    expect(screen.getByText(message)).toBeVisible();
   });
 
   it('can try again after the connection drops', async () => {
@@ -75,7 +103,7 @@ describe('a new person', () => {
     const user = await openApp(null, '#start2');
     await user.type(screen.getByLabelText('Your name'), 'Ann');
     await user.click(button('Join'));
-    expect(screen.getByRole('alert')).toHaveTextContent('Check your connection');
+    expect(screen.getByText(/Check your connection/)).toBeVisible();
     expect(button('Join')).toBeEnabled();
   });
 });

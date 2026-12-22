@@ -49,6 +49,10 @@ export interface Database {
         Returns: 'joined' | 'wrong_code' | 'too_many_tries' | 'name_needed';
       };
       start_night: NoArgs<string>;
+      start_first_night: {
+        Args: { name: string };
+        Returns: 'started' | 'name_needed' | 'too_many_starts';
+      };
       leave_night: NoArgs<undefined>;
       rename_me: { Args: { name: string }; Returns: undefined };
       mark_used: NoArgs<undefined>;

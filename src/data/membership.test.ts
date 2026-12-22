@@ -7,6 +7,7 @@ import {
   loadMembership,
   markUsed,
   rename,
+  startFirstNight,
   startNight,
 } from './membership';
 
@@ -109,6 +110,16 @@ describe('joinNight', () => {
     server.auth.getUser.mockResolvedValue(failed(new AuthRetryableFetchError('offline', 0)));
     await expect(joinNight('start2', 'Ann')).rejects.toThrow('offline');
     expect(server.auth.signOut).not.toHaveBeenCalled();
+  });
+});
+
+describe('startFirstNight', () => {
+  it('makes an account with only a name', async () => {
+    server.auth.getUser.mockResolvedValue(failed(new Error('user not found')));
+    server.rpc.mockResolvedValue(ok('started'));
+    expect(await startFirstNight('Ann')).toBe('started');
+    expect(server.auth.signInAnonymously).toHaveBeenCalledOnce();
+    expect(server.rpc).toHaveBeenCalledWith('start_first_night', { name: 'Ann' });
   });
 });
 
