@@ -64,13 +64,16 @@ describe('a new person', () => {
     expect(server.startFirstNight).not.toHaveBeenCalled();
   });
 
-  it('is told when too many people have started a night', async () => {
+  it.each([
+    ['too_many_starts', /Ask a friend for an invite code/],
+    ['too_many_nights', /too many nights on at once/],
+  ] as const)('is told when they cannot start a night: %s', async (result, message) => {
     setInstalled(true);
-    server.startFirstNight.mockResolvedValue('too_many_starts');
+    server.startFirstNight.mockResolvedValue(result);
     const user = await openApp(null);
     await user.type(screen.getByLabelText('Your name'), 'Ann');
     await user.click(button('Start a night'));
-    expect(screen.getByText(/Ask a friend for an invite code/)).toBeVisible();
+    expect(screen.getByText(message)).toBeVisible();
   });
 
   it('has to give a real code and a name', async () => {

@@ -97,6 +97,14 @@ describe('a member', () => {
     expect(server[change]).toHaveBeenCalledOnce();
   });
 
+  it('says so when there is no room for another night', async () => {
+    const user = await openApp(onANight, links.night);
+    server.startNight.mockResolvedValueOnce('too_many_nights');
+    await user.click(button('Make a new link'));
+    await user.click(button('Replace it'));
+    expect(await screen.findByText(/too many nights on at once/)).toBeVisible();
+  });
+
   it('can only replace the link of a night they made', async () => {
     await openApp(onSomeoneElsesNight, links.night);
     expect(screen.queryByRole('button', { name: 'Make a new link' })).not.toBeInTheDocument();

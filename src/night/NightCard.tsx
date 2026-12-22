@@ -3,9 +3,15 @@ import type { CheckIn } from '../data/checkIns';
 import type { Pub } from '../data/pubs';
 import { ConfirmButton } from '../ui/ConfirmButton';
 import { Problem } from '../ui/Problem';
-import { useAction } from '../ui/useAction';
+import { Refusal, useAction } from '../ui/useAction';
 import { InviteDetails } from './InviteDetails';
+import { REFUSALS } from './constants';
 import { PeopleList } from './PeopleList';
+
+async function replaceLink() {
+  const result = await startNight();
+  if (result !== 'started') throw new Refusal(REFUSALS[result]);
+}
 
 interface Props {
   me: Person;
@@ -33,7 +39,7 @@ export function NightCard({ me, night, pubs, checkIns, onChange }: Props) {
           warning="This link stops working, and everyone on the night has to join again."
           confirmLabel="Replace it"
           busy={busy}
-          onConfirm={() => change(startNight)}
+          onConfirm={() => change(replaceLink)}
         />
       ) : null}
       <ConfirmButton

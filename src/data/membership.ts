@@ -23,7 +23,7 @@ export interface Membership {
 }
 
 export type JoinResult = 'joined' | 'wrong_code' | 'too_many_tries' | 'name_needed';
-export type StartResult = 'started' | 'name_needed' | 'too_many_starts';
+export type StartResult = 'started' | 'name_needed' | 'too_many_starts' | 'too_many_nights';
 
 /** Who this phone belongs to and the night they are on, or null if nobody has joined on it yet. */
 export async function loadMembership(): Promise<Membership | null> {
@@ -70,8 +70,8 @@ async function ensureSignedIn() {
 }
 
 /** Starts a night with a new code. If this person made the night they are on, that one ends. */
-export async function startNight() {
-  unwrap(await supabase.rpc('start_night'));
+export async function startNight(): Promise<StartResult> {
+  return unwrap(await supabase.rpc('start_night')) ? 'started' : 'too_many_nights';
 }
 
 /** Starts a night for someone new, which makes their account too. They need no invite code. */

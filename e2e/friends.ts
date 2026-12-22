@@ -1,23 +1,42 @@
 import { test as base, expect, type Browser, type Page } from '@playwright/test';
 import pg from 'pg';
 
-/** An invite code made straight in the database, the way the very first person gets in. */
-async function firstInvite(): Promise<string> {
+async function query<Row extends pg.QueryResultRow>(sql: string, values: unknown[] = []) {
   const connectionString = process.env.LOCAL_DB_URL;
   if (!connectionString) throw new Error('Run these with `npm run e2e`, which starts the database');
   const database = new pg.Client({ connectionString });
   await database.connect();
   try {
-    const { rows } = await database.query<{ code: string }>(
-      `insert into public.nights (code, ends_at)
-       values (private.new_code(), now() + interval '1 day') returning code`,
-    );
-    const night = rows[0];
-    if (!night) throw new Error('The database did not make an invite code');
-    return night.code;
+    return (await database.query<Row>(sql, values)).rows;
   } finally {
     await database.end();
   }
+}
+
+/** An invite code made straight in the database, the way the very first person gets in. */
+async function firstInvite(): Promise<string> {
+  const [night] = await query<{ code: string }>(
+    `insert into public.nights (code, ends_at)
+     values (private.new_code(), now() + interval '1 day') returning code`,
+  );
+  if (!night) throw new Error('The database did not make an invite code');
+  return night.code;
+}
+
+/** Removes the people a test signed in. Left on their nights, they would soon use up the limit. */
+async function forget(phones: Page[]) {
+  const ids = await Promise.all(
+    phones.map((phone) =>
+      phone.evaluate(() => {
+        const key = Object.keys(localStorage).find((name) => name.endsWith('-auth-token'));
+        const session = JSON.parse((key && localStorage.getItem(key)) ?? 'null') as {
+          user: { id: string };
+        } | null;
+        return session?.user.id;
+      }),
+    ),
+  );
+  await query('delete from auth.users where id = any($1::uuid[])', [ids.filter(Boolean)]);
 }
 
 /** Opens an invite link on a phone of its own and joins in the browser. */
@@ -49,6 +68,7 @@ export const test = base.extend<Friends>({
       phones.push(phone);
       return phone;
     });
+    await forget(phones);
     await Promise.all(phones.map((phone) => phone.context().close()));
   },
 });
