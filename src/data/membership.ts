@@ -11,6 +11,8 @@ export interface Night {
   code: string;
   endsAt: Date;
   isMine: boolean;
+  /** Whoever made the link decides when a vote ends. Without them, anyone on the night can. */
+  isMyCall: boolean;
   /** Everyone on the night, in the order they joined. */
   people: Person[];
 }
@@ -44,6 +46,8 @@ export async function loadMembership(): Promise<Membership | null> {
       code: night.code,
       endsAt: new Date(night.ends_at),
       isMine: night.maker_id === me.id,
+      isMyCall:
+        night.maker_id === me.id || !members?.some(({ person_id }) => person_id === night.maker_id),
       people: (members ?? []).flatMap(({ person_id }) => byId.get(person_id) ?? []),
     },
   };

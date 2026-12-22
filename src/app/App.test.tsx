@@ -11,6 +11,7 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 
 describe('the connection', () => {
   beforeEach(() => history.replaceState(null, '', links.night));

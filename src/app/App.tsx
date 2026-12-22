@@ -80,7 +80,7 @@ function MemberScreen({ route, membership, onJoined, onChange }: MemberProps) {
         membership={membership}
         code={route.code}
         pubs={pubs ?? []}
-        checkIns={facts.checkIns.data ?? []}
+        facts={facts}
         onJoined={onJoined}
         onChange={onChange}
       />

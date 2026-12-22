@@ -1,0 +1,32 @@
+.card form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #83858f;
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  /* Safari zooms in on boxes with text smaller than 16px. */
+  font: inherit;
+}
+
+/* Browsers draw their own arrow hard against the edge, so this one takes its place. */
+select {
+  appearance: none;
+  padding-right: 48px;
+  background-image: url('./chevron.svg');
+  background-position: right 18px center;
+  background-repeat: no-repeat;
+}

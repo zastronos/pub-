@@ -20,22 +20,12 @@
   text-decoration: none;
 }
 
-.pub-name {
-  display: grid;
-  gap: 2px;
-}
-
 .best {
   background: var(--lager);
 }
 
 .here {
   font-weight: 600;
-}
-
-.badge {
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .best .quiet {

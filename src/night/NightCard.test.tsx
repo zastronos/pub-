@@ -16,6 +16,7 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 
 describe('a member', () => {
   it('sees the code, the ending and who is on the night', async () => {

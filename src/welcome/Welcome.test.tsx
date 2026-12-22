@@ -8,6 +8,7 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 
 describe('a new person', () => {
   it('is told how to install when opened in a browser tab', async () => {

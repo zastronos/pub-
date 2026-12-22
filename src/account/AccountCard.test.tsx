@@ -8,6 +8,7 @@ vi.mock('../data/checkIns');
 vi.mock('../data/notes');
 vi.mock('../data/prices');
 vi.mock('../data/pubs');
+vi.mock('../data/votes');
 
 describe('a member', () => {
   it('changes their name, but not to nothing', async () => {
