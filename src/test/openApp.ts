@@ -16,6 +16,8 @@ import { pub } from './pubs';
 /** The database calls. A test file that uses this has to `vi.mock` it, `data/amenities`, `data/checkIns`, `data/notes`, `data/prices`, `data/pubs` and `data/votes`. */
 export const server = vi.mocked(membership);
 
+export const signInCode = 'ann#2212-K7QM9X';
+
 // Everything works unless a test says otherwise.
 beforeEach(() => {
   vi.resetAllMocks();
@@ -31,6 +33,8 @@ beforeEach(() => {
   vi.mocked(loadPrices).mockResolvedValue(new Map());
   server.joinNight.mockResolvedValue('joined');
   server.startFirstNight.mockResolvedValue('started');
+  server.makeSignInCode.mockResolvedValue(signInCode);
+  server.signInWithCode.mockResolvedValue('signed_in');
   for (const change of ['startNight', 'leaveNight', 'rename', 'deleteAccount', 'markUsed'] as const)
     server[change].mockResolvedValue(undefined);
 });

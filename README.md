@@ -15,6 +15,8 @@ npm run dev
 
 To get in, tap **Carry on in the browser instead**, enter a name and tap **Start a night**. No invite code is needed. At most 30 new people a day can get in that way, because the app's address is public. Anyone else needs a friend's invite code.
 
+Everyone new is given a sign-in code, such as `john#2212-K7QM9X`, which moves their account to another phone. The database keeps only a hash of it.
+
 ## Check it
 
 | Command           | What it does                                                            |
@@ -39,7 +41,7 @@ The first time, run `npx playwright install chromium webkit` before `npm run e2e
 | `src/checkIns`        | Which friends are at which pub                                       |
 | `src/favourites`      | A person's favourite pubs, kept on their phone                       |
 | `src/votes`           | Voting on where to go                                                |
-| `src/account`         | A person's own name and account                                      |
+| `src/account`         | A person's own name, account and sign-in code                        |
 | `src/data`            | Everything that talks to the database. Nothing else may              |
 | `src/ui`              | Small pieces that any screen can use, such as buttons and text boxes |
 | `src/test`            | Helpers for unit tests                                               |
