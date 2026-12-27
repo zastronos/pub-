@@ -2,7 +2,10 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(25);
+select plan(26);
+
+-- Clears out what using the app on this computer has left. The rollback at the end puts it back.
+delete from auth.users;
 
 -- John is on a night he made, checked in and voting. The others are new phones.
 insert into auth.users (id, is_anonymous)
@@ -103,6 +106,14 @@ set local role anon;
 select throws_ok(
   $$select sign_in_with_code('john#2212-K7QM9X')$$, '42501', null,
   'someone with no session cannot guess'
+);
+
+reset role;
+select is_empty(
+  $$select conrelid::regclass, conname from pg_constraint
+    where confrelid in ('public.people'::regclass, 'public.night_members'::regclass)
+      and confupdtype <> 'c'$$,
+  'every table that names a person says "on update cascade", or signing in would fail for them'
 );
 
 select * from finish();

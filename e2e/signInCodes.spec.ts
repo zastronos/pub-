@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './friends';
 
-test('someone gets their account back on a new phone', async ({ browser, friend }) => {
+test('someone gets their account back on a new phone', async ({ newPhone, friend }) => {
   const bob = await friend('Bob');
   const ann = await friend('Ann');
   const code = await ann.locator('.sign-in-code').innerText();
@@ -15,25 +15,23 @@ test('someone gets their account back on a new phone', async ({ browser, friend 
   await ann.getByRole('button', { name: 'Favourite' }).click();
   await saved;
 
-  const context = await browser.newContext();
-  const newPhone = await context.newPage();
-  await newPhone.goto('./');
-  await newPhone.getByRole('button', { name: 'Carry on in the browser instead' }).click();
-  const codeBox = newPhone.getByLabel('Sign-in code (optional)');
+  const next = await newPhone();
+  await next.goto('./');
+  await next.getByRole('button', { name: 'Carry on in the browser instead' }).click();
+  const codeBox = next.getByLabel('Sign-in code (optional)');
   await codeBox.fill(`${code.slice(0, -1)}${code.endsWith('A') ? 'B' : 'A'}`);
-  await newPhone.getByRole('button', { name: 'Sign in' }).click();
-  await expect(newPhone.getByText('That sign-in code does not work.')).toBeVisible();
+  await next.getByRole('button', { name: 'Sign in' }).click();
+  await expect(next.getByText('That sign-in code does not work.')).toBeVisible();
   await codeBox.fill(code);
-  await newPhone.getByRole('button', { name: 'Sign in' }).click();
+  await next.getByRole('button', { name: 'Sign in' }).click();
 
-  await newPhone.getByRole('link', { name: 'Favourites' }).click();
-  await expect(newPhone.getByRole('listitem').filter({ hasText: 'King Lud' })).toBeVisible();
-  await newPhone.getByRole('link', { name: 'Tonight' }).click();
-  await expect(newPhone.getByRole('listitem').filter({ hasText: 'Ann (you)' })).toBeVisible();
+  await next.getByRole('link', { name: 'Favourites' }).click();
+  await expect(next.getByRole('listitem').filter({ hasText: 'King Lud' })).toBeVisible();
+  await next.getByRole('link', { name: 'Tonight' }).click();
+  await expect(next.getByRole('listitem').filter({ hasText: 'Ann (you)' })).toBeVisible();
   await bob.reload();
   await expect(bob.getByRole('listitem').filter({ hasText: 'Ann' })).toHaveCount(1);
   await ann.reload();
   await expect(ann.getByRole('heading', { name: 'Start a night' })).toBeHidden();
   await expect(ann.getByRole('heading', { name: 'Your night' })).toBeHidden();
-  await context.close();
 });

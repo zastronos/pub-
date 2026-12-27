@@ -11,15 +11,6 @@ import {
   server,
 } from '../test/openApp';
 
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
-
 describe('a member', () => {
   it('sees the code, the ending and who is on the night', async () => {
     await openApp(onANight, links.night);

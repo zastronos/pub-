@@ -4,6 +4,9 @@ set local search_path = public, extensions;
 
 select plan(14);
 
+-- Clears out what using the app on this computer has left. The rollback at the end puts it back.
+delete from public.prices;
+
 insert into auth.users (id, is_anonymous) values
   ('00000000-0000-4000-8000-000000000001', true),
   ('00000000-0000-4000-8000-000000000002', true);

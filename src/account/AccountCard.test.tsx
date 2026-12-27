@@ -1,16 +1,7 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { links } from '../app/route';
 import { button, noNight, openApp, server } from '../test/openApp';
-
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
 
 describe('a member', () => {
   it('changes their name, but not to nothing', async () => {

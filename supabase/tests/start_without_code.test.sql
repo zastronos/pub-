@@ -4,6 +4,9 @@ set local search_path = public, extensions;
 
 select plan(14);
 
+-- Clears out what using the app on this computer has left. The rollback at the end puts it back.
+delete from private.first_nights;
+
 insert into auth.users (id, is_anonymous)
 select ('00000000-0000-4000-8000-00000000000' || n)::uuid, true from generate_series(1, 3) n;
 

@@ -86,6 +86,15 @@ describe('loadMembership', () => {
     });
   });
 
+  it('lets anyone close a vote once whoever made the link has left', async () => {
+    server.tables = {
+      people: [{ id: 'ann', name: 'Ann' }],
+      nights: { code: 'start2', maker_id: 'bob', ends_at: '2026-12-22T06:00:00+00:00' },
+      night_members: [{ person_id: 'ann' }],
+    };
+    expect((await loadMembership())?.night).toMatchObject({ isMine: false, isMyCall: true });
+  });
+
   it('throws when the server cannot be reached', async () => {
     server.auth.getSession.mockResolvedValue(failed(new Error('offline')));
     await expect(loadMembership()).rejects.toThrow('offline');

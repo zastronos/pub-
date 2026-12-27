@@ -1,9 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './friends';
+import { expect, query, test } from './friends';
 
 test('friends keep what a pub has right between them', async ({ friend }, { project }) => {
-  // One pub for each browser, because they run side by side. Neither starts with any amenities.
+  // One pub for each browser, because they run side by side. Neither starts with any amenities,
+  // apart from what an earlier run has left.
   const id = project.name === 'chromium' ? 'king-lud' : 'robins';
+  await query('delete from public.amenities where pub_id = $1', [id]);
   const ann = await friend('Ann');
   await ann.goto(`./#/pub/${id}`);
   await ann.getByRole('button', { name: 'Darts' }).click();
