@@ -14,7 +14,7 @@ import { loadPubs } from '../data/pubs';
 import { loadVote } from '../data/votes';
 import { pub } from './pubs';
 
-/** The database calls. A test file that uses this has to `vi.mock` it, `data/amenities`, `data/checkIns`, `data/favourites`, `data/notes`, `data/prices`, `data/pubs` and `data/votes`. */
+/** The calls about who this phone belongs to. mockData.ts stands in for these and the rest. */
 export const server = vi.mocked(membership);
 
 export const signInCode = 'ann#2212-K7QM9X';

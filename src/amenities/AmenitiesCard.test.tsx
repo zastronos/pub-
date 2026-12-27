@@ -5,15 +5,6 @@ import * as data from '../data/amenities';
 import type { Amenity } from '../data/amenities';
 import { button, noNight, openApp } from '../test/openApp';
 
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
-
 const server = vi.mocked(data);
 
 /** Stands in for what the server knows about King Lud. */

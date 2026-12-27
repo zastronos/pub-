@@ -18,9 +18,9 @@ test('a visitor gets the code to take to the Home Screen', async ({ page, code }
   await expect(page.getByRole('heading', { name: 'Add it to your Home Screen' })).toBeVisible();
 });
 
-test('someone new starts a night with only a name, and a friend joins it', async ({ browser }) => {
-  const phones = await Promise.all([browser.newContext(), browser.newContext()]);
-  const [ann, bob] = await Promise.all([phones[0].newPage(), phones[1].newPage()]);
+test('someone new starts a night with only a name, and a friend joins it', async ({ newPhone }) => {
+  const ann = await newPhone();
+  const bob = await newPhone();
   await ann.goto('./');
   await ann.getByRole('button', { name: 'Carry on in the browser instead' }).click();
   await ann.getByLabel('Your name').fill('Ann');
@@ -34,7 +34,6 @@ test('someone new starts a night with only a name, and a friend joins it', async
   await bob.getByLabel('Your name').fill('Bob');
   await bob.getByRole('button', { name: 'Join' }).click();
   await expect(people(bob)).toHaveText(['Ann', 'Bob (you)']);
-  await Promise.all(phones.map((phone) => phone.close()));
 });
 
 test('friends on the same link see each other', async ({ friend }) => {

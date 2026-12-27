@@ -4,14 +4,6 @@ import { links } from '../app/route';
 import { loadPubs } from '../data/pubs';
 import { button, findHeading, noNight, onANight, openApp } from '../test/openApp';
 
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
 vi.mock('./PubMap', () => ({ default: () => <p>The map</p> }));
 
 describe('the pubs', () => {

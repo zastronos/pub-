@@ -8,15 +8,6 @@ import type { Vote } from '../data/votes';
 import { button, findHeading, onANight, onSomeoneElsesNight, openApp } from '../test/openApp';
 import { price } from '../test/pubs';
 
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
-
 const server = vi.mocked(votes);
 const ann = { id: 'ann', name: 'Ann', isMe: true };
 const bob = { id: 'bob', name: 'Bob', isMe: false };

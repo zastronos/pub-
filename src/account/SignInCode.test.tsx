@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { links } from '../app/route';
 import { setInstalled } from '../test/installed';
 import {
@@ -11,15 +11,6 @@ import {
   server,
   signInCode,
 } from '../test/openApp';
-
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
 
 beforeEach(() => setInstalled(true));
 

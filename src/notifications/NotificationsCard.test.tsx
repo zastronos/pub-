@@ -5,16 +5,6 @@ import { forgetPhone, loadPushKey, savePhone } from '../data/arrivals';
 import { button, noNight, onANight, openApp } from '../test/openApp';
 import { removePhone, setPhone } from '../test/phone';
 
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/arrivals');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
-
 beforeEach(() => {
   vi.mocked(loadPushKey).mockResolvedValue('abc');
   vi.mocked(savePhone).mockResolvedValue(undefined);

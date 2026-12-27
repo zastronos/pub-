@@ -1,16 +1,7 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { setInstalled } from '../test/installed';
 import { button, findHeading, onANight, openApp, server } from '../test/openApp';
-
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
 
 describe('a new person', () => {
   it('is told how to install when opened in a browser tab', async () => {

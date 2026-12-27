@@ -2,17 +2,10 @@ import { act, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { links } from '../app/route';
 import { button, noNight, openApp } from '../test/openApp';
+import { price } from '../test/pubs';
 import { loadFavourites, saveFavourites } from '../data/favourites';
+import { loadPrices } from '../data/prices';
 import { STORAGE_KEY } from './constants';
-
-vi.mock('../data/membership');
-vi.mock('../data/amenities');
-vi.mock('../data/checkIns');
-vi.mock('../data/favourites');
-vi.mock('../data/notes');
-vi.mock('../data/prices');
-vi.mock('../data/pubs');
-vi.mock('../data/votes');
 
 beforeEach(() => localStorage.clear());
 
@@ -47,10 +40,18 @@ describe('favourites', () => {
 
   it('are remembered, and can be put in order of price', async () => {
     localStorage.setItem(STORAGE_KEY, 'king-lud bar-6 closed-down');
+    vi.mocked(loadPrices).mockResolvedValue(
+      new Map([
+        ['bar-6', price(450)],
+        ['king-lud', price(380)],
+      ]),
+    );
+    const bar6 = expect.stringContaining('Bar 6');
+    const kingLud = expect.stringContaining('King Lud');
     const user = await openApp(noNight, links.favourites);
-    expect(pubNames()).toHaveLength(2);
+    expect(pubNames()).toEqual([bar6, kingLud]);
     await user.click(button('Cheapest first'));
-    expect(pubNames()).toHaveLength(2);
+    expect(pubNames()).toEqual([kingLud, bar6]);
   });
 
   it('are forgotten with the account', async () => {
